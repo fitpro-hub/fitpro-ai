@@ -327,6 +327,17 @@
   </div>
 
   <script>
+    const SMARTLINK_URL = 'https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e';
+
+    function triggerAutoSmartlink() {
+      try {
+        if (!sessionStorage.getItem('fitpro_auto_ad_shown')) {
+          window.open(SMARTLINK_URL, '_blank', 'noopener,noreferrer');
+          sessionStorage.setItem('fitpro_auto_ad_shown', '1');
+        }
+      } catch (e) {}
+    }
+
     function switchTab(tab) {
       const nutritionSec = document.getElementById('nutritionSection');
       const workoutSec = document.getElementById('workoutSection');
@@ -390,6 +401,7 @@
         }
       } catch (e) {}
       calculateMacros();
+      triggerAutoSmartlink();
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('service-worker.js').catch(() => {});
