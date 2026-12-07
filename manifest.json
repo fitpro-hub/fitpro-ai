@@ -1,0 +1,20 @@
+{
+  "name": "FitPro AI - التغذية وكمال الأجسام",
+  "short_name": "FitPro AI",
+  "description": "حاسبة السعرات الحرارية والماكروز وبرامج التمارين للتضخيم والتنشيف",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2964/2964514.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
