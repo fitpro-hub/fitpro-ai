@@ -1,412 +1,1968 @@
+```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FitPro AI | منصة التغذية وكمال الأجسام</title>
-  <meta name="theme-color" content="#10b981" />
-  <meta name="description" content="حاسبة السعرات الحرارية والماكروز وبرامج تمارين التضخيم والتنشيف بالصور التوضيحية" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-main: #0b0f17;
-      --bg-card: #131a26;
-      --bg-card-2: #192232;
-      --border: #253147;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --emerald: #10b981;
-      --cyan: #06b6d4;
-      --orange: #f59e0b;
-      --rose: #f43f5e;
-      --radius: 16px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro AI | منصة التغذية وكمال الأجسام بالصور التوضيحية</title>
+    
+    <!-- استدعاء خطوط Google العربية الاحترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        bgDark: '#0b0f14',
+                        cardDark: '#131922',
+                        cardHover: '#18202c',
+                        borderDark: '#222d3d',
+                        emeraldGlow: '#10b981',
+                        cyanGlow: '#06b6d4',
+                        orangeGlow: '#f59e0b',
+                    },
+                    boxShadow: {
+                        'glow-emerald': '0 0 20px -5px rgba(16, 185, 129, 0.25)',
+                        'glow-cyan': '0 0 20px -5px rgba(6, 182, 212, 0.25)',
+                        'glow-orange': '0 0 20px -5px rgba(245, 158, 11, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+    <!-- تنسيقات مخصصة -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0b0f14;
+            color: #f1f5f9;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
 
-    body {
-      background: radial-gradient(circle at top right, #112233 0%, var(--bg-main) 55%);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.6;
-      padding-bottom: 48px;
-    }
+        /* تنسيق أشرطة التمرير Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #222d3d;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            border: 3px solid #0b0f14;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
 
-    header {
-      background: rgba(19, 26, 38, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222d3d;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+        /* انتقال سلس لحلقة السعرات */
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
 
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: #061018;
-      font-size: 18px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: var(--bg-card-2);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #04120d;
-      border-color: transparent;
-    }
-
-    .ad-slot {
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 16px;
-    }
-
-    .ad-link-card {
-      display: block;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: #1e293b;
-      color: #f8fafc;
-      text-decoration: none;
-      font-weight: 700;
-      text-align: center;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-
-    .card h2, .card h3 {
-      margin-bottom: 12px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      color: var(--text-main);
-      font-size: 15px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      color: #051116;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .stat-box {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-value {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--emerald);
-    }
-
-    .stat-label {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .exercise-item {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-
-    .hidden {
-      display: none;
-    }
-  </style>
+        /* تأثير نبض خفيف للعضلة المستهدفة في الرسوم التوضيحية */
+        @keyframes musclePulse {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+        .muscle-highlight {
+            animation: musclePulse 2.2s infinite ease-in-out;
+        }
+    </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="brand-logo">FP</div>
-        <div>
-          <div style="font-weight: 900; font-size: 18px;">FitPro AI</div>
-          <div style="font-size: 12px; color: var(--text-muted);">حاسبة السعرات والماكروز وبرامج التمارين</div>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- ==================== الشريط العلوي (Header) ==================== -->
+    <header class="sticky top-0 z-40 bg-[#0b0f14]/90 backdrop-blur-md border-b border-[#222d3d]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-glow-emerald shrink-0">
+                    <svg class="w-6 h-6 text-[#0b0f14]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        <span>منصة كمال الأجسام</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">FitPro AI</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-400 hidden sm:block">حاسبة السعرات الذكية + دليل التمارين المصور خطوة بخطوة</p>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل الرئيسية (للحاسوب والتابلت) -->
+            <nav class="hidden md:flex items-center bg-[#131922] p-1.5 rounded-2xl border border-[#222d3d]">
+                <button onclick="switchMainTab('nutrition')" id="nav-desktop-nutrition" class="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-emerald-500 text-[#0b0f14] shadow-glow-emerald">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                    </svg>
+                    <span>التغذية والسعرات</span>
+                </button>
+                <button onclick="switchMainTab('workouts')" id="nav-desktop-workouts" class="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-300 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h2m14 0h2M6 7v6m12-6v6M8 10h8" />
+                    </svg>
+                    <span>التمارين بالصور التوضيحية</span>
+                </button>
+            </nav>
+
+            <!-- مؤشر الحفظ وزر إعادة الضبط -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="save-indicator" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#131922] border border-[#222d3d] text-xs font-medium text-emerald-400 transition-transform">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="hidden sm:inline">حفظ تلقائي</span>
+                    <span class="sm:hidden">محفوظ</span>
+                </div>
+                <button onclick="openResetModal()" title="إعادة ضبط تقدم اليوم" class="p-2.5 rounded-xl bg-[#131922] hover:bg-rose-500/10 border border-[#222d3d] hover:border-rose-500/40 text-slate-400 hover:text-rose-400 transition-colors">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                </button>
+            </div>
         </div>
-      </div>
-      <div class="tabs">
-        <button class="tab-btn active" id="tabNutritionBtn" onclick="switchTab('nutrition')">التغذية والماكروز</button>
-        <button class="tab-btn" id="tabWorkoutBtn" onclick="switchTab('workout')">برنامج التمارين</button>
-      </div>
     </header>
 
-    <div class="ad-slot" id="adTopBanner">
-      <a class="ad-link-card" href="https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e" target="_blank" rel="noopener noreferrer">
-        عرض إعلاني مميز — اضغط هنا
-      </a>
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        <!-- ===================================================================== -->
+        <!-- القسم الأول: لوحة التغذية والسعرات والماكروز                         -->
+        <!-- ===================================================================== -->
+        <section id="section-nutrition" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- 1. إطار إدخال البيانات الشخصية -->
+                <div class="lg:col-span-5 bg-[#131922] border border-[#222d3d] rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-[#222d3d] pb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-6 rounded-full bg-emerald-500"></span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-white">بياناتك الشخصية</h2>
+                        </div>
+                        <span class="text-xs text-slate-400 bg-[#0b0f14] px-3 py-1 rounded-full border border-[#222d3d]">Mifflin-St Jeor</span>
+                    </div>
+
+                    <!-- اختيار الجنس -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-2">الجنس</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="updateInput('gender', 'male')" id="btn-gender-male" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border font-bold text-sm transition-all bg-emerald-500/15 border-emerald-500 text-emerald-400">
+                                <span>👨</span>
+                                <span>ذكر</span>
+                            </button>
+                            <button type="button" onclick="updateInput('gender', 'female')" id="btn-gender-female" class="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border font-bold text-sm transition-all bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600">
+                                <span>👩</span>
+                                <span>أنثى</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- شريط الوزن -->
+                    <div class="bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="input-weight" class="text-sm font-bold text-slate-300">الوزن الحالي</label>
+                            <div class="flex items-center gap-1.5 bg-[#131922] px-3 py-1 rounded-xl border border-[#222d3d]">
+                                <input type="number" id="input-weight" min="40" max="180" value="80" oninput="syncSlider('weight', this.value)" class="w-12 bg-transparent text-center font-extrabold text-emerald-400 text-base focus:outline-none">
+                                <span class="text-xs text-slate-400 font-bold">كجم</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-weight" min="40" max="180" value="80" oninput="syncInput('weight', this.value)">
+                    </div>
+
+                    <!-- شريط الطول -->
+                    <div class="bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="input-height" class="text-sm font-bold text-slate-300">الطول</label>
+                            <div class="flex items-center gap-1.5 bg-[#131922] px-3 py-1 rounded-xl border border-[#222d3d]">
+                                <input type="number" id="input-height" min="140" max="220" value="178" oninput="syncSlider('height', this.value)" class="w-12 bg-transparent text-center font-extrabold text-cyan-400 text-base focus:outline-none">
+                                <span class="text-xs text-slate-400 font-bold">سم</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-height" min="140" max="220" value="178" oninput="syncInput('height', this.value)">
+                    </div>
+
+                    <!-- شريط العمر -->
+                    <div class="bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="input-age" class="text-sm font-bold text-slate-300">العمر</label>
+                            <div class="flex items-center gap-1.5 bg-[#131922] px-3 py-1 rounded-xl border border-[#222d3d]">
+                                <input type="number" id="input-age" min="15" max="75" value="26" oninput="syncSlider('age', this.value)" class="w-12 bg-transparent text-center font-extrabold text-orange-400 text-base focus:outline-none">
+                                <span class="text-xs text-slate-400 font-bold">سنة</span>
+                            </div>
+                        </div>
+                        <input type="range" id="slider-age" min="15" max="75" value="26" oninput="syncInput('age', this.value)">
+                    </div>
+
+                    <!-- مستوى النشاط البدني -->
+                    <div>
+                        <label for="select-activity" class="block text-xs font-bold text-slate-400 mb-2">مستوى النشاط ومعدل التمرين الأسبوعي</label>
+                        <select id="select-activity" onchange="updateInput('activity', parseFloat(this.value))" class="w-full bg-[#0b0f14] border border-[#222d3d] focus:border-emerald-500 rounded-2xl px-4 py-3.5 text-sm font-bold text-white focus:outline-none transition-colors">
+                            <option value="1.2">خامل (عمل مكتبي بدون تمرين)</option>
+                            <option value="1.375">نشاط خفيف (تمارين 1-3 أيام أسبوعياً)</option>
+                            <option value="1.55" selected>نشاط متوسط (حديد 3-5 أيام أسبوعياً)</option>
+                            <option value="1.725">نشاط عالي (حديد مكثف 6-7 أيام أسبوعياً)</option>
+                            <option value="1.9">رياضي محترف (تمرين مرتين يومياً / عمل شاق)</option>
+                        </select>
+                    </div>
+
+                    <!-- هدف كمال الأجسام -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-2">هدفك الحالي في كمال الأجسام</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <button type="button" onclick="updateInput('goal', 'bulk')" id="btn-goal-bulk" class="p-3 rounded-2xl border text-center transition-all bg-emerald-500/15 border-emerald-500 text-emerald-400">
+                                <div class="text-lg mb-0.5">💪</div>
+                                <div class="text-xs font-extrabold">تضخيم</div>
+                                <div class="text-[10px] opacity-80 mt-0.5">+350 سعرة</div>
+                            </button>
+                            <button type="button" onclick="updateInput('goal', 'cut')" id="btn-goal-cut" class="p-3 rounded-2xl border text-center transition-all bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600">
+                                <div class="text-lg mb-0.5">🔥</div>
+                                <div class="text-xs font-extrabold">تنشيف</div>
+                                <div class="text-[10px] opacity-80 mt-0.5">-450 سعرة</div>
+                            </button>
+                            <button type="button" onclick="updateInput('goal', 'maintain')" id="btn-goal-maintain" class="p-3 rounded-2xl border text-center transition-all bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600">
+                                <div class="text-lg mb-0.5">⚖️</div>
+                                <div class="text-xs font-extrabold">ثبات</div>
+                                <div class="text-[10px] opacity-80 mt-0.5">صيانة الوزن</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- عدد الوجبات اليومية -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-2">تقسيم السعرات على عدد الوجبات</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button type="button" onclick="updateInput('meals', 3)" id="btn-meals-3" class="py-2.5 rounded-xl border text-xs font-extrabold bg-[#0b0f14] border-[#222d3d] text-slate-400">3 وجبات</button>
+                            <button type="button" onclick="updateInput('meals', 4)" id="btn-meals-4" class="py-2.5 rounded-xl border text-xs font-extrabold bg-cyan-500/15 border-cyan-500 text-cyan-400">4 وجبات</button>
+                            <button type="button" onclick="updateInput('meals', 5)" id="btn-meals-5" class="py-2.5 rounded-xl border text-xs font-extrabold bg-[#0b0f14] border-[#222d3d] text-slate-400">5 وجبات</button>
+                            <button type="button" onclick="updateInput('meals', 6)" id="btn-meals-6" class="py-2.5 rounded-xl border text-xs font-extrabold bg-[#0b0f14] border-[#222d3d] text-slate-400">6 وجبات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. إطار النتائج والحلقة التفاعلية والماكروز -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- بطاقة حلقة السعرات اليومية -->
+                    <div class="bg-[#131922] border border-[#222d3d] rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                            
+                            <!-- الحلقة البيانية SVG -->
+                            <div class="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center shrink-0">
+                                <svg class="w-full h-full" viewBox="0 0 180 180">
+                                    <defs>
+                                        <linearGradient id="calorieGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#10b981" />
+                                            <stop offset="50%" stop-color="#06b6d4" />
+                                            <stop offset="100%" stop-color="#f59e0b" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="90" cy="90" r="76" stroke="#222d3d" stroke-width="14" fill="transparent" />
+                                    <circle id="calories-ring" class="progress-ring-circle" cx="90" cy="90" r="76" stroke="url(#calorieGradient)" stroke-width="14" stroke-linecap="round" fill="transparent" stroke-dasharray="477.5" stroke-dashoffset="110" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span class="text-xs font-bold text-slate-400">الهدف اليومي</span>
+                                    <span id="display-target-calories" class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-0.5">3,168</span>
+                                    <span class="text-xs font-bold text-emerald-400 mt-0.5">سعرة حرارية</span>
+                                </div>
+                            </div>
+
+                            <!-- تفاصيل الأيض والحرق -->
+                            <div class="flex-1 w-full space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-lg font-extrabold text-white">ملخص الطاقة والحرق</h3>
+                                        <p id="goal-badge-text" class="text-xs text-emerald-400 font-bold mt-0.5">وضع الضخامة العضلية النظيفة (+350 سعرة فائض)</p>
+                                    </div>
+                                    <span id="eaten-badge" class="px-3 py-1 rounded-full bg-[#0b0f14] border border-[#222d3d] text-xs font-bold text-cyan-400">المستهلك: 0 سعرة</span>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="bg-[#0b0f14] p-3.5 rounded-2xl border border-[#222d3d]">
+                                        <div class="text-[11px] text-slate-400 font-bold">معدل الأيض (BMR)</div>
+                                        <div class="text-lg font-extrabold text-white mt-1"><span id="display-bmr">1,818</span> <span class="text-xs font-normal text-slate-400">سعرة</span></div>
+                                    </div>
+                                    <div class="bg-[#0b0f14] p-3.5 rounded-2xl border border-[#222d3d]">
+                                        <div class="text-[11px] text-slate-400 font-bold">الحرق الكلي (TDEE)</div>
+                                        <div class="text-lg font-extrabold text-white mt-1"><span id="display-tdee">2,818</span> <span class="text-xs font-normal text-slate-400">سعرة</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- شريط توزيع نسب الماكروز المئوية -->
+                                <div class="bg-[#0b0f14] p-3.5 rounded-2xl border border-[#222d3d] space-y-2">
+                                    <div class="flex justify-between text-[11px] font-bold">
+                                        <span class="text-cyan-400">بروتين <span id="pct-protein">22%</span></span>
+                                        <span class="text-orange-400">كارب <span id="pct-carbs">53%</span></span>
+                                        <span class="text-amber-300">دهون <span id="pct-fats">25%</span></span>
+                                    </div>
+                                    <div class="w-full h-2.5 rounded-full bg-[#222d3d] overflow-hidden flex">
+                                        <div id="bar-protein" class="bg-cyan-400 h-full transition-all duration-500" style="width: 22%"></div>
+                                        <div id="bar-carbs" class="bg-orange-500 h-full transition-all duration-500" style="width: 53%"></div>
+                                        <div id="bar-fats" class="bg-amber-300 h-full transition-all duration-500" style="width: 25%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات الماكروز الأربعة -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-[#131922] border border-cyan-500/40 rounded-3xl p-4 shadow-glow-cyan flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-cyan-400">البروتين</span>
+                                <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm">🥩</span>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-white"><span id="display-protein">176</span><span class="text-sm font-bold text-cyan-400 mr-1">جم</span></div>
+                                <p id="protein-ratio-note" class="text-[11px] text-slate-400 mt-1">2.2 جم / كجم</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#131922] border border-orange-500/40 rounded-3xl p-4 shadow-glow-orange flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-orange-400">الكربوهيدرات</span>
+                                <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-sm">🍚</span>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-white"><span id="display-carbs">418</span><span class="text-sm font-bold text-orange-400 mr-1">جم</span></div>
+                                <p class="text-[11px] text-slate-400 mt-1">طاقة الأداء العضلي</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#131922] border border-amber-400/40 rounded-3xl p-4 flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-amber-300">الدهون الصحية</span>
+                                <span class="w-8 h-8 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-sm">🥑</span>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-white"><span id="display-fats">88</span><span class="text-sm font-bold text-amber-300 mr-1">جم</span></div>
+                                <p class="text-[11px] text-slate-400 mt-1">دعم الهرمونات</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#131922] border border-emerald-500/40 rounded-3xl p-4 shadow-glow-emerald flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-emerald-400">الماء اليومي</span>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm">💧</span>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-white"><span id="display-water">3.6</span><span class="text-sm font-bold text-emerald-400 mr-1">لتر</span></div>
+                                <p class="text-[11px] text-slate-400 mt-1">ترطيب والاستشفاء</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إطار توزيع الوجبات الذكي -->
+                    <div class="bg-[#131922] border border-[#222d3d] rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-[#222d3d] pb-4">
+                            <div>
+                                <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+                                    <span>🍽️ جدول توزيع الوجبات اليومي</span>
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-0.5">اضغط على الوجبة عند تناولها لتحديث حلقة السعرات</p>
+                            </div>
+                            <span id="meals-progress-text" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 self-start sm:self-auto">0 / 4 وجبات مكتملة</span>
+                        </div>
+
+                        <div id="meals-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- يتم توليد الوجبات ديناميكياً -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- القسم الثاني: برامج التمارين بالصور التوضيحية التشريحية                -->
+        <!-- ===================================================================== -->
+        <section id="section-workouts" class="hidden space-y-6">
+            
+            <!-- شريط التحكم في برنامج التمارين -->
+            <div class="bg-[#131922] border border-[#222d3d] rounded-3xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-6 rounded-full bg-cyan-400"></span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white">برامج التمارين بالصور التوضيحية</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">كل تمرين مزود برسم توضيحي يبين شكل الأداة (الدمبل، البار، الكابل) والعضلة المستهدفة، اضغط على "طريقة الأداء" للتكبير والشرح</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- تبديل هدف التمرين (تضخيم / تنشيف) -->
+                        <div class="flex items-center bg-[#0b0f14] p-1.5 rounded-2xl border border-[#222d3d]">
+                            <button onclick="setWorkoutGoal('bulk')" id="wk-goal-bulk" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-500 text-[#0b0f14]">
+                                💪 تضخيم
+                            </button>
+                            <button onclick="setWorkoutGoal('cut')" id="wk-goal-cut" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:text-white">
+                                🔥 تنشيف
+                            </button>
+                        </div>
+
+                        <!-- اختيار تقسيمة الأيام -->
+                        <div class="flex items-center bg-[#0b0f14] p-1.5 rounded-2xl border border-[#222d3d]">
+                            <button onclick="setWorkoutSplit(3)" id="wk-split-3" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:text-white">
+                                3 أيام (PPL)
+                            </button>
+                            <button onclick="setWorkoutSplit(4)" id="wk-split-4" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-cyan-500 text-[#0b0f14]">
+                                4 أيام (علوي/سفلي)
+                            </button>
+                            <button onclick="setWorkoutSplit(5)" id="wk-split-5" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:text-white">
+                                5 أيام (متقدم)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دليل سريع للأدوات للمبتدئين -->
+                <div class="mt-5 pt-4 border-t border-[#222d3d] flex flex-wrap items-center gap-2 text-xs">
+                    <span class="font-extrabold text-slate-300 ml-1">دليل الأدوات السريع:</span>
+                    <span class="px-3 py-1 rounded-xl bg-[#0b0f14] border border-[#222d3d] text-cyan-400 font-bold">🏋️ البار (Barbell): عمود حديدي طويل يُمسك باليدين معاً</span>
+                    <span class="px-3 py-1 rounded-xl bg-[#0b0f14] border border-[#222d3d] text-emerald-400 font-bold">💪 الدمبل (Dumbbell): ثقل قصير يُمسك في كل يد على حدة</span>
+                    <span class="px-3 py-1 rounded-xl bg-[#0b0f14] border border-[#222d3d] text-orange-400 font-bold">⛓️ الكابل (Cable): جهاز سحب بالبكرة والسلك</span>
+                </div>
+
+                <!-- شريط اختيار أيام الأسبوع التدريبية -->
+                <div id="workout-days-tabs" class="flex items-center gap-2.5 overflow-x-auto pt-4 mt-4 border-t border-[#222d3d] pb-1">
+                    <!-- يتم توليد أزرار الأيام ديناميكياً -->
+                </div>
+            </div>
+
+            <!-- تفاصيل اليوم التدريبي + قائمة التمارين المصورة -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- بطاقة ملخص الحصة التدريبية والكارديو (4 أعمدة) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="bg-[#131922] border border-[#222d3d] rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+                        <div>
+                            <span id="day-focus-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 mb-2">اليوم الأول</span>
+                            <h3 id="day-title" class="text-xl font-black text-white">الجزء العلوي A (تركيز قوة)</h3>
+                            <p id="day-muscles" class="text-xs text-slate-400 mt-1">الصدر، الظهر، الأكتاف، الذراعين</p>
+                        </div>
+
+                        <!-- شريط إنجاز الحصة -->
+                        <div class="bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d] space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-slate-300">إنجاز حصة اليوم</span>
+                                <span id="workout-progress-pct" class="text-emerald-400">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-[#222d3d] rounded-full overflow-hidden">
+                                <div id="workout-progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- توصية الكارديو حسب الهدف -->
+                        <div id="cardio-box" class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 space-y-1.5">
+                            <div class="flex items-center gap-2 text-emerald-400 font-extrabold text-sm">
+                                <span>🏃‍♂️ توصية الكارديو لهذا اليوم</span>
+                            </div>
+                            <p id="cardio-recommendation" class="text-xs text-slate-300 leading-relaxed">
+                                15-20 دقيقة كارديو منخفض الشدة بعد التمرين لتحسين صحة القلب والاستشفاء.
+                            </p>
+                        </div>
+
+                        <!-- نصيحة التغذية حول التمرين -->
+                        <div class="bg-[#0b0f14] border border-[#222d3d] rounded-2xl p-4 space-y-1.5">
+                            <div class="text-xs font-extrabold text-orange-400">⚡ نصيحة التغذية والأداء</div>
+                            <p id="pre-workout-tip" class="text-xs text-slate-400 leading-relaxed">
+                                تناول وجبة غنية بالكربوهيدرات مع البروتين قبل التمرين بـ 60-90 دقيقة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قائمة التمارين التفاعلية المزودة بالرسوم التوضيحية (8 أعمدة) -->
+                <div class="lg:col-span-8 space-y-4" id="exercises-list-container">
+                    <!-- يتم توليد بطاقات التمارين ديناميكياً -->
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== شريط التنقل السفلي للهواتف ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#131922]/95 backdrop-blur-lg border-t border-[#222d3d] px-4 py-2.5">
+        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+            <button onclick="switchMainTab('nutrition')" id="nav-mobile-nutrition" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold transition-all bg-emerald-500 text-[#0b0f14] shadow-glow-emerald">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                </svg>
+                <span>السعرات والوجبات</span>
+            </button>
+            <button onclick="switchMainTab('workouts')" id="nav-mobile-workouts" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold transition-all text-slate-300 bg-[#0b0f14] border border-[#222d3d]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h2m14 0h2M6 7v6m12-6v6M8 10h8" />
+                </svg>
+                <span>التمارين بالصور</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== نافذة شرح التمرين وتكبير الصورة (Exercise Guide Modal) ==================== -->
+    <div id="exercise-modal" onclick="if(event.target === this) closeExerciseModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#131922] border border-[#222d3d] rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-5 shadow-2xl my-auto">
+            <!-- رأس النافذة -->
+            <div class="flex items-start justify-between gap-3 border-b border-[#222d3d] pb-3.5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="modal-ex-muscle" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">الصدر</span>
+                        <span id="modal-ex-equip-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">البار الحديدي (Barbell)</span>
+                    </div>
+                    <h3 id="modal-ex-title" class="text-xl font-black text-white mt-1.5">بنش برس بالبار مستوي</h3>
+                    <p id="modal-ex-en" class="text-xs text-slate-400 font-semibold">Barbell Bench Press</p>
+                </div>
+                <button onclick="closeExerciseModal()" class="p-2 rounded-xl bg-[#0b0f14] border border-[#222d3d] text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- الرسم التوضيحي المكبر -->
+            <div class="bg-[#0b0f14] border border-[#222d3d] rounded-2xl p-4 flex flex-col items-center justify-center relative">
+                <div id="modal-ex-svg" class="w-64 h-48 sm:w-72 sm:h-52 flex items-center justify-center">
+                    <!-- يوضع هنا الرسم التوضيحي المكبر -->
+                </div>
+                <div class="flex items-center gap-4 mt-2 text-[11px] font-bold">
+                    <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> العضلة المستهدفة</span>
+                    <span class="flex items-center gap-1.5 text-cyan-400"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> الأداة المستخدمة</span>
+                </div>
+            </div>
+
+            <!-- شرح الأداة المستخدمة للمبتدئين -->
+            <div class="bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-3.5">
+                <div class="text-xs font-extrabold text-cyan-400 mb-1">💡 ما هي الأداة المستخدمة وكيف تتعرف عليها في النادي؟</div>
+                <p id="modal-ex-equip-desc" class="text-xs text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- خطوات الأداء الصحيح -->
+            <div class="space-y-2">
+                <h4 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                    <span>📋 خطوات الأداء الصحيح (خطوة بخطوة):</span>
+                </h4>
+                <ol id="modal-ex-steps" class="space-y-2 text-xs text-slate-300 list-decimal list-inside bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d] leading-relaxed">
+                    <!-- الخطوات -->
+                </ol>
+            </div>
+
+            <button onclick="closeExerciseModal()" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-[#0b0f14] font-extrabold text-sm transition-colors">
+                فهمت التمرين، إغلاق
+            </button>
+        </div>
     </div>
 
-    <section id="nutritionSection" class="grid">
-      <div class="card">
-        <h2>حاسبة السعرات والماكروز</h2>
-        <div class="field">
-          <label for="gender">الجنس</label>
-          <select id="gender">
-            <option value="male">ذكر</option>
-            <option value="female">أنثى</option>
-          </select>
+    <!-- ==================== نافذة تأكيد إعادة الضبط المخصصة ==================== -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#131922] border border-[#222d3d] rounded-3xl max-w-sm w-full p-6 text-center space-y-5 shadow-2xl">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto text-2xl">🔄</div>
+            <div>
+                <h3 class="text-lg font-extrabold text-white">إعادة ضبط تقدم اليوم؟</h3>
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">سيتم تصفير الوجبات المكتملة والتمارين المنجزة لهذا اليوم، مع الإبقاء على بيانات وزنك وأوزانك المسجلة.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeResetModal()" class="py-2.5 px-4 rounded-xl bg-[#0b0f14] border border-[#222d3d] text-xs font-bold text-slate-300 hover:text-white">إلغاء</button>
+                <button onclick="confirmResetDaily()" class="py-2.5 px-4 rounded-xl bg-rose-500 text-white text-xs font-extrabold hover:bg-rose-600 transition-colors">نعم، تصفير اليوم</button>
+            </div>
         </div>
-        <div class="field">
-          <label for="age">العمر (سنة)</label>
-          <input type="number" id="age" value="25" min="12" max="90" />
-        </div>
-        <div class="field">
-          <label for="weight">الوزن (كغ)</label>
-          <input type="number" id="weight" value="75" min="30" max="250" />
-        </div>
-        <div class="field">
-          <label for="height">الطول (سم)</label>
-          <input type="number" id="height" value="175" min="120" max="230" />
-        </div>
-        <div class="field">
-          <label for="activity">مستوى النشاط اليومي</label>
-          <select id="activity">
-            <option value="1.2">قليل الحركة</option>
-            <option value="1.375">نشاط خفيف (1-3 أيام)</option>
-            <option value="1.55" selected>نشاط متوسط (3-5 أيام)</option>
-            <option value="1.725">نشاط عالٍ (6-7 أيام)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="goal">الهدف</label>
-          <select id="goal">
-            <option value="maintain">الثبات والحفاظ على الوزن</option>
-            <option value="cut">تنشيف وخسارة الدهون (-400 سعرة)</option>
-            <option value="bulk">تضخيم وبناء العضلات (+350 سعرة)</option>
-          </select>
-        </div>
-        <button class="btn-primary" onclick="calculateMacros()">احسب السعرات والماكروز</button>
-      </div>
-
-      <div class="card">
-        <h3>النتائج اليومية المستهدفة</h3>
-        <p style="color: var(--text-muted); font-size: 14px;">تُحفظ بياناتك تلقائياً على جهازك.</p>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-value" id="caloriesOut">2450</div>
-            <div class="stat-label">السعرات الحرارية</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="proteinOut">150g</div>
-            <div class="stat-label">البروتين</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="carbsOut">260g</div>
-            <div class="stat-label">الكربوهيدرات</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value" id="fatsOut">70g</div>
-            <div class="stat-label">الدهون الصحية</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="workoutSection" class="card hidden">
-      <h2>برنامج التمارين المقترح</h2>
-      <div class="exercise-item">
-        <strong>تمرين الضغط (Push-Ups) — 4 مجموعات × 12 تكرار</strong>
-        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
-          حافظ على استقامة الظهر والبطن مشدوداً، اهبط بالصدر نحو الأرض ثم ادفع للأعلى بثبات.
-        </p>
-      </div>
-      <div class="exercise-item">
-        <strong>تمرين القرفصاء (Squats) — 4 مجموعات × 15 تكرار</strong>
-        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
-          باعد القدمين بعرض الكتفين، ادفع الوركين للخلف مع ثني الركبتين باتجاه أصابع القدم ثم اصعد.
-        </p>
-      </div>
-      <div class="exercise-item">
-        <strong>تمرين البلانك (Plank) — 3 جولات × 45 ثانية</strong>
-        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
-          ارتكز على الساعدين وأطراف القدمين واجعل الجسم في خط مستقيم مع تنفس منتظم.
-        </p>
-      </div>
-    </section>
-
-    <div class="ad-slot" style="margin-top: 18px;" id="adBottomBanner">
-      <a class="ad-link-card" href="https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e" target="_blank" rel="noopener noreferrer">
-        عرض إعلاني مميز — اضغط هنا
-      </a>
     </div>
-  </div>
 
-  <script>
-    const SMARTLINK_URL = 'https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e';
+    <!-- ==================== البرمجة والرسوم التوضيحية (JavaScript) ==================== -->
+    <script>
+        // الحالة الافتراضية للتطبيق
+        const defaultState = {
+            activeTab: 'nutrition',
+            gender: 'male',
+            weight: 80,
+            height: 178,
+            age: 26,
+            activity: 1.55,
+            goal: 'bulk', // 'bulk' | 'cut' | 'maintain'
+            meals: 4,
+            completedMeals: [],
+            workoutGoal: 'bulk',
+            workoutSplit: 4,
+            selectedDayIndex: 0,
+            completedExercises: {},
+            loggedWeights: {}
+        };
 
-    function triggerAutoSmartlink() {
-      try {
-        if (!sessionStorage.getItem('fitpro_auto_ad_shown')) {
-          window.open(SMARTLINK_URL, '_blank', 'noopener,noreferrer');
-          sessionStorage.setItem('fitpro_auto_ad_shown', '1');
+        let appState = JSON.parse(localStorage.getItem('fitpro_ai_state_v2')) || { ...defaultState };
+
+        // ==================== مكتبة الرسوم التوضيحية التشريحية لكل تمرين (SVGs) ====================
+        // اللون الأخضر (#10b981) يوضح العضلة العاملة، واللون السماوي (#06b6d4) يوضح الأداة (البار/الدمبل/الكابل)
+        const exerciseSVGs = {
+            // 1. بنش برس بالبار مستوي
+            bench_press: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- البنش المستوي -->
+                    <rect x="35" y="95" width="120" height="8" rx="4" fill="#334155"/>
+                    <rect x="50" y="103" width="8" height="25" rx="2" fill="#1e293b"/>
+                    <rect x="130" y="103" width="8" height="25" rx="2" fill="#1e293b"/>
+                    <!-- جسم المتدرب مستلقي -->
+                    <circle cx="48" cy="83" r="10" fill="#64748b"/>
+                    <rect x="60" y="83" width="65" height="12" rx="6" fill="#475569"/>
+                    <!-- العضلة المستهدفة: الصدر -->
+                    <ellipse cx="78" cy="83" rx="14" ry="6" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل -->
+                    <path d="M123 88 L152 88 L158 125" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- الذراعين تدفع البار للأعلى -->
+                    <path d="M78 82 L78 42" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+                    <!-- البار الحديدي والأقراص (سماوي) -->
+                    <line x1="45" y1="40" x2="115" y2="40" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="68" y="24" width="6" height="32" rx="2" fill="#06b6d4"/>
+                    <rect x="86" y="24" width="6" height="32" rx="2" fill="#06b6d4"/>
+                    <!-- أسهم الحركة -->
+                    <path d="M105 32 L105 20 M101 24 L105 20 L109 24" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>`,
+
+            // 2. تجميع دمبل علوي (Incline Dumbbell Press)
+            incline_db_press: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- البنش المائل -->
+                    <path d="M45 55 L115 100 L145 100" stroke="#334155" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <line x1="65" y1="68" x2="65" y2="125" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="125" y1="100" x2="125" y2="125" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+                    <!-- المتدرب بزاوية 30 درجة -->
+                    <circle cx="52" cy="42" r="9" fill="#64748b"/>
+                    <path d="M60 50 L110 86" stroke="#475569" stroke-width="14" stroke-linecap="round"/>
+                    <!-- العضلة المستهدفة: الصدر العلوي -->
+                    <circle cx="72" cy="57" r="9" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل -->
+                    <path d="M110 88 L142 88 L148 125" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- الذراع والدمبل -->
+                    <path d="M72 56 L82 24" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+                    <!-- شكل الدمبل بوضوح -->
+                    <rect x="70" y="18" width="24" height="5" rx="2" fill="#06b6d4"/>
+                    <rect x="68" y="13" width="6" height="15" rx="2" fill="#06b6d4"/>
+                    <rect x="90" y="13" width="6" height="15" rx="2" fill="#06b6d4"/>
+                </svg>`,
+
+            // 3. تفتيح صدر بالكابل أو متوازي (Cable Fly / Dips)
+            chest_fly: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- أعمدة جهاز الكابل -->
+                    <rect x="25" y="15" width="7" height="115" rx="2" fill="#334155"/>
+                    <rect x="168" y="15" width="7" height="115" rx="2" fill="#334155"/>
+                    <!-- المتدرب في المنتصف (منظر أمامي) -->
+                    <circle cx="100" cy="34" r="10" fill="#64748b"/>
+                    <path d="M82 48 L118 48 L112 88 L88 88 Z" fill="#475569"/>
+                    <!-- عضلات الصدر المشدودة -->
+                    <rect x="85" y="50" width="13" height="12" rx="4" fill="#10b981" class="muscle-highlight"/>
+                    <rect x="102" y="50" width="13" height="12" rx="4" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل -->
+                    <line x1="93" y1="88" x2="90" y2="128" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="107" y1="88" x2="110" y2="128" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    <!-- الذراعين تضم للداخل -->
+                    <path d="M82 50 L62 66 L88 74" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M118 50 L138 66 L112 74" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- أسلاك الكابل السماوية -->
+                    <line x1="32" y1="45" x2="88" y2="74" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 2"/>
+                    <line x1="168" y1="45" x2="112" y2="74" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 2"/>
+                </svg>`,
+
+            // 4. ضغط أكتاف بالدمبل أو البار (Shoulder Press)
+            shoulder_press: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- مقعد بظهر مستقيم -->
+                    <rect x="82" y="55" width="8" height="50" rx="3" fill="#334155"/>
+                    <rect x="82" y="100" width="42" height="7" rx="3" fill="#334155"/>
+                    <line x1="100" y1="107" x2="100" y2="130" stroke="#1e293b" stroke-width="7"/>
+                    <!-- المتدرب جالس -->
+                    <circle cx="100" cy="46" r="10" fill="#64748b"/>
+                    <rect x="91" y="58" width="18" height="40" rx="7" fill="#475569"/>
+                    <!-- العضلة المستهدفة: الأكتاف -->
+                    <circle cx="88" cy="61" r="7" fill="#10b981" class="muscle-highlight"/>
+                    <circle cx="112" cy="61" r="7" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل -->
+                    <path d="M105 94 L128 94 L132 128" stroke="#475569" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- الذراعين تدفع الدمبل للأعلى -->
+                    <path d="M88 60 L72 42 L75 22" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M112 60 L128 42 L125 22" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- زوج الدمبل -->
+                    <rect x="62" y="17" width="26" height="5" rx="2" fill="#06b6d4"/>
+                    <rect x="60" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
+                    <rect x="85" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
+
+                    <rect x="112" y="17" width="26" height="5" rx="2" fill="#06b6d4"/>
+                    <rect x="110" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
+                    <rect x="135" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
+                </svg>`,
+
+            // 5. رفرفة جانبي بالدمبل (Lateral Raises)
+            lateral_raise: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- المتدرب واقف (منظر أمامي) -->
+                    <circle cx="100" cy="28" r="10" fill="#64748b"/>
+                    <path d="M84 42 L116 42 L110 85 L90 85 Z" fill="#475569"/>
+                    <!-- العضلة المستهدفة: الكتف الجانبي -->
+                    <circle cx="81" cy="46" r="7" fill="#10b981" class="muscle-highlight"/>
+                    <circle cx="119" cy="46" r="7" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل -->
+                    <line x1="94" y1="85" x2="91" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="106" y1="85" x2="109" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    <!-- الذراعين ممدودة جانباً على شكل حرف T -->
+                    <line x1="80" y1="46" x2="40" y2="48" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="120" y1="46" x2="160" y2="48" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+                    <!-- دمبل يمين ويسار -->
+                    <rect x="28" y="40" width="14" height="16" rx="3" fill="#06b6d4"/>
+                    <rect x="158" y="40" width="14" height="16" rx="3" fill="#06b6d4"/>
+                    <!-- أسهم الرفع الجانبي -->
+                    <path d="M45 66 Q38 58 40 52" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                    <path d="M155 66 Q162 58 160 52" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                </svg>`,
+
+            // 6. سحب أمامي واسع (Lat Pulldown)
+            lat_pulldown: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- هيكل جهاز السحب العلوي -->
+                    <path d="M65 130 L65 12 L120 12" stroke="#334155" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    <rect x="85" y="98" width="38" height="7" rx="3" fill="#334155"/>
+                    <!-- المتدرب جالس -->
+                    <circle cx="102" cy="48" r="9" fill="#64748b"/>
+                    <path d="M90 60 L114 60 L110 98 L94 98 Z" fill="#475569"/>
+                    <!-- العضلة المستهدفة: المجنص والظهر العريض -->
+                    <path d="M88 62 L94 86 L100 62 Z" fill="#10b981" class="muscle-highlight"/>
+                    <path d="M116 62 L110 86 L104 62 Z" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل مثبتة -->
+                    <path d="M105 98 L128 98 L128 128" stroke="#475569" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <!-- الذراعين تسحب مسطرة الكابل للأسفل -->
+                    <path d="M88 61 L72 34" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round"/>
+                    <path d="M116 61 L132 34" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round"/>
+                    <!-- مسطرة السحب وسلك البكرة -->
+                    <line x1="65" y1="33" x2="139" y2="33" stroke="#06b6d4" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="102" y1="12" x2="102" y2="33" stroke="#06b6d4" stroke-width="2.5"/>
+                </svg>`,
+
+            // 7. تجديف بالبار منحني أو سحب أرضي (Barbell / Cable Row)
+            barbell_row: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- المتدرب منحني الظهر بزاوية 45 درجة -->
+                    <circle cx="136" cy="46" r="10" fill="#64748b"/>
+                    <!-- الجذع المائل -->
+                    <path d="M82 78 L126 52" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
+                    <!-- العضلة المستهدفة: عضلات الظهر الوسطى -->
+                    <ellipse cx="104" cy="60" rx="16" ry="6" transform="rotate(-30 104 60)" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل مثنية قليلاً -->
+                    <path d="M82 78 L72 102 L78 128" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- الذراع تسحب البار نحو البطن -->
+                    <path d="M116 58 L108 82 L106 98" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- البار الحديدي بالأسفل -->
+                    <circle cx="106" cy="102" r="15" fill="none" stroke="#06b6d4" stroke-width="4.5"/>
+                    <circle cx="106" cy="102" r="4" fill="#06b6d4"/>
+                    <!-- سهم السحب للأعلى -->
+                    <path d="M128 98 L128 80 M124 84 L128 80 L132 84" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>`,
+
+            // 8. سحب للوجه بالحبل (Face Pull)
+            face_pull: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- عمود الكابل -->
+                    <rect x="30" y="15" width="8" height="115" rx="2" fill="#334155"/>
+                    <!-- المتدرب واقف -->
+                    <circle cx="125" cy="36" r="10" fill="#64748b"/>
+                    <rect x="116" y="48" width="18" height="44" rx="7" fill="#475569"/>
+                    <!-- العضلة المستهدفة: الكتف الخلفي -->
+                    <circle cx="115" cy="54" r="7" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الأرجل -->
+                    <line x1="121" y1="92" x2="117" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="129" y1="92" x2="135" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                    <!-- الذراع تسحب الحبل نحو الوجه -->
+                    <path d="M115 54 L95 48 L108 36" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- سلك الكابل والحبل -->
+                    <line x1="38" y1="38" x2="105" y2="38" stroke="#06b6d4" stroke-width="3"/>
+                    <circle cx="107" cy="38" r="4" fill="#06b6d4"/>
+                </svg>`,
+
+            // 9. بايسبس بالبار أو الدمبل (Bicep Curl)
+            bicep_curl: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- المتدرب واقف (منظر جانبي) -->
+                    <circle cx="95" cy="28" r="10" fill="#64748b"/>
+                    <rect x="86" y="41" width="18" height="46" rx="8" fill="#475569"/>
+                    <!-- الأرجل -->
+                    <line x1="95" y1="87" x2="95" y2="130" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+                    <!-- الذراع مثنية للأعلى -->
+                    <path d="M96 46 L96 72 L124 54" stroke="#94a3b8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلة المستهدفة: البايسبس (عضلة الذراع الأمامية) -->
+                    <ellipse cx="105" cy="60" rx="8" ry="5" transform="rotate(-35 105 60)" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الدمبل أو البار في اليد -->
+                    <circle cx="127" cy="52" r="9" fill="#06b6d4"/>
+                    <circle cx="127" cy="52" r="3" fill="#0b0f14"/>
+                    <!-- سهم الحركة الدائري -->
+                    <path d="M124 82 Q138 70 134 58" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                </svg>`,
+
+            // 10. ترايسبس بوش داون بالحبل (Triceps Pushdown)
+            triceps_pushdown: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- جهاز الكابل العلوي -->
+                    <path d="M145 130 L145 12 L115 12" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- المتدرب واقف -->
+                    <circle cx="88" cy="30" r="10" fill="#64748b"/>
+                    <rect x="79" y="43" width="18" height="45" rx="8" fill="#475569"/>
+                    <line x1="88" y1="88" x2="88" y2="130" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+                    <!-- الذراع تدفع الحبل للأسفل -->
+                    <path d="M90 48 L92 68 L116 82" stroke="#94a3b8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلة المستهدفة: الترايسبس (خلف الذراع) -->
+                    <ellipse cx="86" cy="59" rx="4" ry="8" fill="#10b981" class="muscle-highlight"/>
+                    <!-- سلك الكابل والحبل -->
+                    <line x1="118" y1="12" x2="118" y2="75" stroke="#06b6d4" stroke-width="2.5"/>
+                    <path d="M118 74 L112 85 M118 74 L124 85" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+
+            // 11. سكوات خلفي بالبار (Barbell Squat)
+            squat: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- المتدرب في وضعية القرفصاء (Squat) -->
+                    <circle cx="112" cy="36" r="10" fill="#64748b"/>
+                    <!-- الجذع مائل قليلاً للأمام -->
+                    <path d="M84 78 L106 48" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
+                    <!-- الفخذ (موازي للأرض) والساق -->
+                    <path d="M84 78 L118 82 L106 126" stroke="#475569" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلات المستهدفة: الفخذ الأمامي والأرداف -->
+                    <ellipse cx="102" cy="79" rx="14" ry="5" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الذراع تمسك البار على الأكتاف الخلفية -->
+                    <path d="M104 50 L96 42" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+                    <!-- قرص البار على الكتف -->
+                    <circle cx="95" cy="42" r="13" fill="none" stroke="#06b6d4" stroke-width="4.5"/>
+                    <circle cx="95" cy="42" r="3.5" fill="#06b6d4"/>
+                </svg>`,
+
+            // 12. ديدليفت روماني بالبار (Romanian Deadlift)
+            deadlift: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- المتدرب ينحني بالحوض للأمام مع ظهر مستقيم -->
+                    <circle cx="136" cy="54" r="10" fill="#64748b"/>
+                    <path d="M80 74 L126 56" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
+                    <!-- الأرجل شبه مستقيمة -->
+                    <path d="M80 74 L84 128" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+                    <!-- العضلة المستهدفة: الفخذ الخلفي وأسفل الظهر -->
+                    <ellipse cx="78" cy="96" rx="4.5" ry="14" fill="#10b981" class="muscle-highlight"/>
+                    <!-- الذراعين ممدودة للأسفل تحمل البار -->
+                    <line x1="118" y1="60" x2="114" y2="104" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+                    <!-- قرص البار -->
+                    <circle cx="114" cy="108" r="16" fill="none" stroke="#06b6d4" stroke-width="4.5"/>
+                    <circle cx="114" cy="108" r="4" fill="#06b6d4"/>
+                </svg>`,
+
+            // 13. جهاز دفع الأرجل (Leg Press)
+            leg_press: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- هيكل جهاز الدفع المائل -->
+                    <path d="M35 75 L70 112 L135 112" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <line x1="150" y1="20" x2="95" y2="85" stroke="#1e293b" stroke-width="5"/>
+                    <!-- المتدرب جالس ويدفع المنصة لأعلى بزاوية 45 -->
+                    <circle cx="52" cy="68" r="9" fill="#64748b"/>
+                    <path d="M58 78 L82 104" stroke="#475569" stroke-width="13" stroke-linecap="round"/>
+                    <!-- الأرجل تدفع المنصة -->
+                    <path d="M82 104 L112 78 L134 52" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلة المستهدفة: الفخذ -->
+                    <ellipse cx="98" cy="90" rx="12" ry="5" transform="rotate(-40 98 90)" fill="#10b981" class="muscle-highlight"/>
+                    <!-- منصة الأقدام والأوزان (سماوي) -->
+                    <line x1="124" y1="42" x2="146" y2="62" stroke="#06b6d4" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="144" cy="44" r="11" fill="none" stroke="#06b6d4" stroke-width="4"/>
+                </svg>`,
+
+            // 14. رفرفة أرجل أمامي أو مرجحة خلفي (Leg Extension / Curl)
+            leg_extension: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- كرسي الجهاز -->
+                    <path d="M62 45 L62 92 L108 92" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <line x1="85" y1="92" x2="85" y2="128" stroke="#1e293b" stroke-width="7"/>
+                    <!-- المتدرب جالس -->
+                    <circle cx="74" cy="36" r="9" fill="#64748b"/>
+                    <rect x="66" y="48" width="15" height="38" rx="6" fill="#475569"/>
+                    <!-- الفخذ والساق ممدودة للأمام -->
+                    <path d="M76 84 L112 84 L148 76" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلة المستهدفة -->
+                    <ellipse cx="96" cy="80" rx="13" ry="4.5" fill="#10b981" class="muscle-highlight"/>
+                    <!-- أسطوانة المقاومة السماوية -->
+                    <circle cx="144" cy="84" r="7" fill="#06b6d4"/>
+                </svg>`,
+
+            // 15. تمرين السمانة (Calf Raises)
+            calf_raise: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- منصة رفع السمانة -->
+                    <rect x="82" y="122" width="36" height="10" rx="3" fill="#06b6d4"/>
+                    <!-- المتدرب واقف على أطراف أصابعه -->
+                    <circle cx="100" cy="24" r="9" fill="#64748b"/>
+                    <rect x="91" y="36" width="18" height="42" rx="7" fill="#475569"/>
+                    <path d="M96 78 L96 116 L104 122" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلة المستهدفة: السمانة -->
+                    <ellipse cx="91" cy="100" rx="4.5" ry="9" fill="#10b981" class="muscle-highlight"/>
+                    <!-- وسادات الكتف -->
+                    <rect x="86" y="32" width="28" height="7" rx="3" fill="#06b6d4"/>
+                </svg>`,
+
+            // 16. تمارين البطن والبلانك (Abs / Crunches / Plank)
+            abs_core: `
+                <svg viewBox="0 0 200 140" class="w-full h-full">
+                    <!-- بساط التمرين الأرضي -->
+                    <line x1="25" y1="118" x2="175" y2="118" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                    <!-- المتدرب في وضعية البلانك / طحن البطن -->
+                    <circle cx="148" cy="78" r="9" fill="#64748b"/>
+                    <!-- الجسم مشدود أفقياً -->
+                    <path d="M45 110 L96 86 L138 84" stroke="#475569" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- الساعد على الأرض -->
+                    <path d="M134 86 L134 112 L152 112" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- العضلة المستهدفة: عضلات البطن (Core) -->
+                    <rect x="96" y="88" width="24" height="7" rx="3.5" fill="#10b981" class="muscle-highlight"/>
+                </svg>`
+        };
+
+        // ==================== قاموس تفاصيل التمارين وخطوات الأداء ====================
+        const exerciseDetailsDB = {
+            bb_bench: {
+                svgKey: 'bench_press',
+                equipName: 'البار الحديدي + مقعد مستوي',
+                equipDesc: 'البار (Barbell) هو عمود معدني طويل يُوضع عليه أقراص الوزن من الطرفين وتُمسكه بكلتا يديك معاً.',
+                steps: [
+                    'استلقِ على المقعد المستوي واجعل عينيك أسفل البار مباشرة، وثبّت قدميك بقوة على الأرض.',
+                    'أمسك البار بقبضة أوسع قليلاً من عرض كتفيك، واسحب لوحي كتفك للخلف والأسفل.',
+                    'أنزل البار ببطء وتحكم حتى يلامس منتصف صدرك، ثم ادفعه بقوة للأعلى مع الزفير.'
+                ]
+            },
+            inc_db_press: {
+                svgKey: 'incline_db_press',
+                equipName: 'زوج دمبل + مقعد مائل (30 درجة)',
+                equipDesc: 'الدمبل (Dumbbell) هو ثقل حديدي قصير يُمسك في كل يد بشكل منفصل، مما يعطي حرية حركة أكبر وتوازناً للعضلات.',
+                steps: [
+                    'اضبط زاوية المقعد عند 30 إلى 45 درجة، واجلس مع إسناد ظهرك بالكامل.',
+                    'ارفع الدمبلين بمحاذاة صدرك العلوي مع توجيه راحتي اليدين للأمام.',
+                    'ادفع الدمبلين للأعلى حتى يقتربا من بعضهما دون تصادم، ثم انزل ببطء حتى مستوى الصدر.'
+                ]
+            },
+            chest_dip: {
+                svgKey: 'chest_fly',
+                equipName: 'جهاز المتوازي (Dip Bars)',
+                equipDesc: 'قضيبان متوازيان يرتفعان عن الأرض، ترفع عليهما جسمك بيديك.',
+                steps: [
+                    'أمسك المقبضين وارفع جسمك، ثم قم بإمالة جذعك للأمام قليلاً لتفعيل الصدر السفلي.',
+                    'اثنِ مرفقيك وانزل ببطء حتى تشعر بتمدد مريح في الصدر، ثم ادفع جسمك للأعلى.'
+                ]
+            },
+            cable_fly: {
+                svgKey: 'chest_fly',
+                equipName: 'جهاز الكابل المزدوج (Cable Crossover)',
+                equipDesc: 'جهاز يحتوي على بكرتين وسلكين معدنيين متصلين بأوزان، يمنح توتراً مستمراً للعضلة طوال الحركة.',
+                steps: [
+                    'قف في منتصف الجهاز وأمسك المقبضين، وتقدم خطوة واحدة للأمام لثبات الجسم.',
+                    'مع انحناء بسيط جداً في المرفقين، اجمع يديك أمام صدرك كأنك تعانق شجرة كبيرة.',
+                    'عد ببطء إلى وضع البداية مع الحفاظ على استقامة الظهر.'
+                ]
+            },
+            ohp_db: {
+                svgKey: 'shoulder_press',
+                equipName: 'زوج دمبل + مقعد بظهر مستقيم',
+                equipDesc: 'دمبل قصير في كل يد أثناء الجلوس على مقعد يدعم أسفل الظهر.',
+                steps: [
+                    'اجلس وظهرك مستند تماماً، وارفع الدمبلين بجانب أذنيك ومرفقاك للأسفل.',
+                    'ادفع الدمبلين للأعلى فوق رأسك حتى تستقيم ذراعاك دون قفل المرفق بالكامل.',
+                    'انزل ببطء وتحكم إلى نقطة البداية.'
+                ]
+            },
+            ohp_bb: {
+                svgKey: 'shoulder_press',
+                equipName: 'البار الحديدي (Barbell)',
+                equipDesc: 'البار الحديدي الطويل مرفوعاً من وضعية الوقوف.',
+                steps: [
+                    'قف بثبات وأمسك البار بعرض أوسع قليلاً من الكتفين أمام أعلى صدرك.',
+                    'شد عضلات البطن والأرداف لمنع تقوس الظهر، وادفع البار عمودياً فوق رأسك.',
+                    'أنزل البار ببطء إلى أعلى الصدر مع التحكم الكامل.'
+                ]
+            },
+            lat_raise: {
+                svgKey: 'lateral_raise',
+                equipName: 'زوج دمبل خفيف إلى متوسط',
+                equipDesc: 'دمبل في كل يد؛ يركز هذا التمرين على عزل الكتف الجانبي لإعطاء عرض للجسم.',
+                steps: [
+                    'قف مستقيماً والدمبلان بجانب فخذيك مع انحناء طفيف في المرفقين.',
+                    'ارفع ذراعيك للجانبين حتى يصبحا بموازاة الأرض (على شكل حرف T).',
+                    'توقف لثانية في الأعلى ثم أنزل الوزن ببطء دون تأرجح الجسم.'
+                ]
+            },
+            cable_lat: {
+                svgKey: 'lateral_raise',
+                equipName: 'جهاز الكابل السفلي (مقبض فردي)',
+                equipDesc: 'بكرة الكابل مضبوطة في أدنى مستوى مع مقبض يد واحد.',
+                steps: [
+                    'قف بجانب الجهاز وأمسك المقبض باليد البعيدة عن البكرة.',
+                    'ارفع ذراعك جانباً حتى مستوى الكتف بتحكم كامل، ثم انزل ببطء.'
+                ]
+            },
+            lat_pulldown: {
+                svgKey: 'lat_pulldown',
+                equipName: 'جهاز السحب العلوي (Lat Pulldown Machine)',
+                equipDesc: 'جهاز جلوس مزود ببكرة علوية ومسطرة معدنية طويلة تُسحب للأسفل.',
+                steps: [
+                    'اجلس وثبّت فخذيك أسفل الوسادة المخصصة لمنع ارتفاع جسمك.',
+                    'أمسك المسطرة بقبضة واسعة، وارفع صدرك للأعلى مع إمالة طفيفة للخلف.',
+                    'اسحب المسطرة نحو أعلى صدرك عبر خفض مرفقيك للأسفل، ثم اعدها ببطء.'
+                ]
+            },
+            pullups: {
+                svgKey: 'lat_pulldown',
+                equipName: 'عقلة السحب العلوية (Pull-up Bar)',
+                equipDesc: 'قضيب حديدي ثابت في الأعلى ترفع عليه وزن جسمك.',
+                steps: [
+                    'تعلق بالبار بقبضة أوسع من عرض الكتفين.',
+                    'اسحب جسمك للأعلى حتى يتجاوز ذقنك مستوى البار، ثم انزل ببطء وتحكم.'
+                ]
+            },
+            bb_row: {
+                svgKey: 'barbell_row',
+                equipName: 'البار الحديدي (Barbell)',
+                equipDesc: 'البار الحديدي الطويل؛ يُعد من أقوى تمارين بناء كثافة وسماكة الظهر.',
+                steps: [
+                    'قف والقدمان بعرض الكتفين، واثنِ ركبتيك قليلاً ثم أمل جذعك للأمام بزاوية 45 درجة مع الحفاظ على استقامة الظهر تماماً.',
+                    'أمسك البار بقبضة بعرض الكتفين واسحبه نحو أسفل بطنك مع ضم لوحي الكتف.',
+                    'أنزل البار ببطء حتى تستقيم ذراعاك مع بقاء ظهرك ثابتاً ومستقيماً.'
+                ]
+            },
+            seated_row: {
+                svgKey: 'barbell_row',
+                equipName: 'جهاز السحب الأرضي (Seated Cable Row)',
+                equipDesc: 'جهاز جلوس مزود بمسند للأقدام وبكرة منخفضة بمقبض ضيق.',
+                steps: [
+                    'اجلس وضع قدميك على المسند مع ثني الركبتين قليلاً واستقامة الظهر تماماً.',
+                    'اسحب المقبض نحو منتصف بطنك مع سحب كتفيك للخلف، ثم اعد الوزن ببطء.'
+                ]
+            },
+            db_row: {
+                svgKey: 'barbell_row',
+                equipName: 'دمبل واحد + مقعد مستوي',
+                equipDesc: 'دمبل في يد واحدة مع الارتكاز باليد والركبة الأخرى على المقعد.',
+                steps: [
+                    'ضع ركبتك ويدك اليسرى على المقعد للحفاظ على استقامة ظهرك أفقياً.',
+                    'اسحب الدمبل بيدك اليمنى نحو خاصرتك، ثم أنزله ببطء.'
+                ]
+            },
+            hyperext: {
+                svgKey: 'deadlift',
+                equipName: 'جهاز القطنية (Hyperextension Bench)',
+                equipDesc: 'مقعد مائل يثبت الكاحلين ويدعم الحوض لتمرين أسفل الظهر.',
+                steps: [
+                    'ثبّت كاحليك واضبط الوسادة أسفل عظام الحوض مباشرة.',
+                    'انزل بجذعك للأسفل بظهر مستقيم ثم اصعد حتى يصبح جسمك على خط واحد.'
+                ]
+            },
+            face_pull: {
+                svgKey: 'face_pull',
+                equipName: 'جهاز الكابل + حبل مزدوج (Rope)',
+                equipDesc: 'حبل سميك برأسين يُركب في بكرة الكابل عند مستوى الوجه.',
+                steps: [
+                    'أمسك طرفي الحبل بحيث يكون إبهاماك متجهين للخلف.',
+                    'اسحب الحبل مباشرة نحو جبهتك مع تبعيد يديك عن بعضهما ورفع مرفقيك.',
+                    'عد ببطء إلى البداية لتقوية الكتف الخلفي والوقاية من الإصابات.'
+                ]
+            },
+            rev_pec: {
+                svgKey: 'face_pull',
+                equipName: 'جهاز الفراشة العكسي (Reverse Pec Deck)',
+                equipDesc: 'جهاز جلوس بمقابض متحركة للخلف لاستهداف الكتف الخلفي.',
+                steps: [
+                    'اجلس ووجهك مقابل لمسند الصدر، وأمسك المقبضين بذراعين شبه مستقيمتين.',
+                    'ادفع ذراعيك للخلف على شكل قوس واسع حتى تحاذي كتفيك، ثم عد ببطء.'
+                ]
+            },
+            db_shrug: {
+                svgKey: 'calf_raise',
+                equipName: 'زوج دمبل ثقيل (Dumbbell Shrugs)',
+                equipDesc: 'دمبل في كل يد بجانب الجسم لرفع الأكتاف وتقوية عضلات الترابيس.',
+                steps: [
+                    'قف مستقيماً والدمبلان بجانبك، ارفع كتفيك عمودياً نحو أذنيك لأقصى حد.',
+                    'توقف لثانية في الأعلى ثم أنزل كتفيك ببطء دون تدويرهما.'
+                ]
+            },
+            ez_curl: {
+                svgKey: 'bicep_curl',
+                equipName: 'البار المتعرج (EZ-Curl Bar)',
+                equipDesc: 'بار قصير ذو انحناءات مريحة للمعصم، مخصص لتمارين الذراعين.',
+                steps: [
+                    'قف مستقيماً وأمسك البار من الانحناءات المريحة مع تثبيت مرفقيك بجانب جسمك.',
+                    'ارفع البار بثني المرفقين نحو صدرك دون تحريك كتفيك أو تأرجح ظهرك.',
+                    'أنزل البار ببطء وتحكم كامل حتى تستقيم ذراعاك.'
+                ]
+            },
+            inc_curl: {
+                svgKey: 'bicep_curl',
+                equipName: 'زوج دمبل + مقعد مائل',
+                equipDesc: 'دمبل في كل يد أثناء الاستلقاء على مقعد مائل لزيادة إطالة عضلة البايسبس.',
+                steps: [
+                    'استند على المقعد المائل واترك ذراعيك تتدليان عمودياً للأسفل.',
+                    'ارفع الدمبلين بثني المرفقين مع إبقاء المرفق ثابتاً في مكانه، ثم انزل ببطء.'
+                ]
+            },
+            hammer_curl: {
+                svgKey: 'bicep_curl',
+                equipName: 'زوج دمبل (قبضة المطرقة)',
+                equipDesc: 'دمبل في كل يد بحيث تواجه راحتا اليدين بعضهما طوال الحركة (مثل إمساك المطرقة).',
+                steps: [
+                    'قف مستقيماً والدمبلان بجانبك بقبضة محايدة (الإبهام للأمام).',
+                    'ارفع الدمبلين للأعلى مع تثبيت المرفقين بجانب الجذع، ثم أنزلهما ببطء.'
+                ]
+            },
+            tri_pushdown: {
+                svgKey: 'triceps_pushdown',
+                equipName: 'جهاز الكابل العلوي + حبل (Rope)',
+                equipDesc: 'بكرة الكابل العلوية متصلة بحبل مزدوج لتمرين عضلة الترايسبس خلف الذراع.',
+                steps: [
+                    'قف أمام الجهاز، الصق مرفقيك بجانبي خصرك ولا تحركهما طوال التمرين.',
+                    'ادفع الحبل للأسفل وافتح طرفيه للخارج في نهاية الحركة لعصر الترايسبس.',
+                    'عد ببطء للأعلى حتى زاوية 90 درجة في المرفق.'
+                ]
+            },
+            skull_crusher: {
+                svgKey: 'bench_press',
+                equipName: 'البار المتعرج + مقعد مستوي',
+                equipDesc: 'استلقاء على المقعد مع ثني المرفقين لإنزال البار نحو الجبهة.',
+                steps: [
+                    'استلقِ على المقعد وارفع البار المتعرج فوق صدرك بذراعين مستقيمتين.',
+                    'اثنِ مرفقيك فقط لإنزال البار ببطء نحو جبهتك، ثم ادفعه للأعلى بقوة الترايسبس.'
+                ]
+            },
+            squat: {
+                svgKey: 'squat',
+                equipName: 'البار الحديدي + حامل السكوات (Squat Rack)',
+                equipDesc: 'البار الحديدي موضوع على عضلات أعلى الظهر/الأكتاف الخلفية (وليس على الرقبة).',
+                steps: [
+                    'قف والقدمان بعرض الكتفين وأصابع القدم مائلة قليلاً للخارج، وصدرك مرفوع.',
+                    'خذ نفساً عميقاً، ادفع حوضك للخلف واثنِ ركبتيك للنزول حتى يصبح فخذاك موازيين للأرض.',
+                    'ادفع الأرض بكعبيك للعودة للأعلى مع الحفاظ على استقامة ظهرك.'
+                ]
+            },
+            leg_press: {
+                svgKey: 'leg_press',
+                equipName: 'جهاز دفع الأرجل (45° Leg Press Machine)',
+                equipDesc: 'جهاز جلوس مائل تدفع فيه منصة معدنية ثقيلة بقدميك.',
+                steps: [
+                    'اجلس وأسند ظهرك وحوضك بالكامل على المقعد، وضع قدميك في منتصف المنصة بعرض الكتفين.',
+                    'حرر قفل الأمان، وأنزل المنصة ببطء حتى تقترب ركبتاك من صدرك دون رفع أسفل الظهر.',
+                    'ادفع المنصة للأعلى دون قفل الركبتين بالكامل في النهاية.'
+                ]
+            },
+            bulgarian_split: {
+                svgKey: 'squat',
+                equipName: 'زوج دمبل + مقعد خلفي',
+                equipDesc: 'تمرين فردي قوي للأرجل بوضع مشط القدم الخلفية على مقعد خلفك.',
+                steps: [
+                    'قف أمام المقعد بخطوتين وضع مشط قدمك الخلفية عليه، واحمل دمبل في كل يد.',
+                    'انزل بركبتك الخلفية نحو الأرض مع الحفاظ على ثبات الركبة الأمامية، ثم اصعد.'
+                ]
+            },
+            rdl: {
+                svgKey: 'deadlift',
+                equipName: 'البار الحديدي (Romanian Deadlift)',
+                equipDesc: 'البار الحديدي أمام الفخذين لتمرين الفخذ الخلفي والأرداف وأسفل الظهر.',
+                steps: [
+                    'قف ممسكاً بالبار أمام فخذيك، اثنِ ركبتيك انحناءً بسيطاً وثابتاً.',
+                    'ادفع حوضك للخلف ببطء مع إنزال البار بمحاذاة ساقيك وظهرك مستقيم تماماً حتى منتصف الساق.',
+                    'ادفع حوضك للأمام للعودة لوضع الوقوف المستقيم.'
+                ]
+            },
+            leg_ext: {
+                svgKey: 'leg_extension',
+                equipName: 'جهاز رفرفة الأرجل الأمامي (Leg Extension)',
+                equipDesc: 'جهاز جلوس مزود بأسطوانة إسفنجية أمام الكاحلين لمد الركبة.',
+                steps: [
+                    'اجلس واضبط مسند الظهر بحيث تكون ركبتاك على حافة المقعد تماماً.',
+                    'ارفع الأسطوانة بمد ساقيك للأمام حتى تستقيم ركبتاك، ثم انزل ببطء.'
+                ]
+            },
+            leg_curl: {
+                svgKey: 'leg_extension',
+                equipName: 'جهاز مرجحة الأرجل الخلفي (Leg Curl)',
+                equipDesc: 'جهاز جلوس أو استلقاء مزود بأسطوانة خلف الكاحلين لثني الركبة.',
+                steps: [
+                    'ثبّت الأسطوانة خلف كاحليك مباشرة واضبط مسند الفخذ.',
+                    'اثنِ ركبتيك بسحب الأسطوانة للخلف/الأسفل بأقصى مدى، ثم عد ببطء.'
+                ]
+            },
+            lying_curl: {
+                svgKey: 'leg_extension',
+                equipName: 'جهاز مرجحة الأرجل نائم (Lying Leg Curl)',
+                equipDesc: 'استلقاء على البطن لثني الساقين نحو الأرداف.',
+                steps: [
+                    'استلقِ على بطنك وثبّت الأسطوانة فوق كعبيك.',
+                    'ارفع الوزن بثني ركبتيك نحو أردافك مع تثبيت الحوض على المقعد، ثم انزل ببطء.'
+                ]
+            },
+            calf_raise: {
+                svgKey: 'calf_raise',
+                equipName: 'جهاز السمانة (Calf Raise Machine)',
+                equipDesc: 'منصة مرتفعة تقف عليها بمقدمة القدمين لرفع الكعبين.',
+                steps: [
+                    'ضع مقدمة قدميك على حافة المنصة واترك كعبيك يتدليان للأسفل.',
+                    'ارفع كعبيك لأعلى نقطة ممكنة على أطراف أصابعك، توقف لثانية، ثم انزل ببطء.'
+                ]
+            },
+            seated_calf: {
+                svgKey: 'calf_raise',
+                equipName: 'جهاز السمانة جالس (Seated Calf Raise)',
+                equipDesc: 'جهاز جلوس بوسادة توضع فوق الركبتين لتمرين عضلة السمانة العميقة.',
+                steps: [
+                    'اجلس وضع مقدمة قدميك على المسند والوسادة فوق فخذيك.',
+                    'ارفع كعبيك للأعلى بأقصى مدى ثم أنزلهما ببطء.'
+                ]
+            },
+            cable_crunch: {
+                svgKey: 'abs_core',
+                equipName: 'جهاز الكابل العلوي + حبل (Cable Crunch)',
+                equipDesc: 'الركوع أمام جهاز الكابل وسحب الحبل بجانب الرأس لطحن عضلات البطن.',
+                steps: [
+                    'اركع على ركبتيك أمام الكابل وأمسك الحبل بجانب أذنيك.',
+                    'قوّس جذعك للأسفل بسحب مرفقيك نحو فخذيك (اعصر عضلات البطن ولا تحرك حوضك).',
+                    'عد ببطء للأعلى مع الحفاظ على شد البطن.'
+                ]
+            },
+            hanging_leg: {
+                svgKey: 'abs_core',
+                equipName: 'بار العقلة (Hanging Leg Raises)',
+                equipDesc: 'التعلق بالبار ورفع الساقين أو الركبتين للأعلى لتقوية البطن السفلي.',
+                steps: [
+                    'تعلق بالبار بثبات دون تأرجح.',
+                    'ارفع ركبتيك أو ساقيك مستقيمتين نحو صدرك عبر لف الحوض للأعلى، ثم انزل ببطء.'
+                ]
+            }
+        };
+
+        // قاعدة بيانات برامج التمارين (3، 4، 5 أيام)
+        const workoutPrograms = {
+            3: [
+                {
+                    title: 'اليوم 1: دفع (Push)',
+                    muscles: 'الصدر، الأكتاف الأمامية والجانبية، الترايسبس',
+                    days: [
+                        { id: 'bb_bench', name: 'بنش برس بالبار مستوي', en: 'Barbell Bench Press', muscle: 'صدر' },
+                        { id: 'inc_db_press', name: 'تجميع دمبل علوي (30 درجة)', en: 'Incline Dumbbell Press', muscle: 'صدر علوي' },
+                        { id: 'ohp_db', name: 'ضغط أكتاف بالدمبل جالس', en: 'Seated Dumbbell Shoulder Press', muscle: 'أكتاف' },
+                        { id: 'lat_raise', name: 'رفرفة جانبي بالدمبل', en: 'Dumbbell Lateral Raises', muscle: 'كتف جانبي' },
+                        { id: 'cable_fly', name: 'تفتيح بالكابل (Cable Fly)', en: 'Cable Chest Fly', muscle: 'صدر' },
+                        { id: 'tri_pushdown', name: 'ترايسبس بوش داون بالحبل', en: 'Triceps Rope Pushdown', muscle: 'ترايسبس' }
+                    ]
+                },
+                {
+                    title: 'اليوم 2: سحب (Pull)',
+                    muscles: 'الظهر العلوي والعريض، الأكتاف الخلفية، البايسبس',
+                    days: [
+                        { id: 'lat_pulldown', name: 'سحب أمامي واسع (Lat Pulldown)', en: 'Wide Grip Lat Pulldown', muscle: 'ظهر عريض' },
+                        { id: 'bb_row', name: 'تجديف بالبار منحني', en: 'Barbell Bent-Over Row', muscle: 'سمك الظهر' },
+                        { id: 'seated_row', name: 'سحب أرضي ضيق بالكابل', en: 'Seated Cable Row', muscle: 'ظهر' },
+                        { id: 'face_pull', name: 'سحب للوجه بالحبل (Face Pull)', en: 'Cable Face Pulls', muscle: 'كتف خلفي' },
+                        { id: 'ez_curl', name: 'مرجحة بايسبس بالبار المتعرج', en: 'EZ-Bar Bicep Curl', muscle: 'بايسبس' },
+                        { id: 'hammer_curl', name: 'مرجحة مطرقة بالدمبل (Hammer)', en: 'Dumbbell Hammer Curl', muscle: 'بايسبس وساعد' }
+                    ]
+                },
+                {
+                    title: 'اليوم 3: أرجل وبطن (Legs & Core)',
+                    muscles: 'الأماميات، الخلفيات، السمانة، وعضلات البطن',
+                    days: [
+                        { id: 'squat', name: 'سكوات خلفي بالبار', en: 'Barbell Back Squat', muscle: 'أرجل كاملة' },
+                        { id: 'leg_press', name: 'دفع أرجل بالجهاز (Leg Press)', en: '45° Leg Press', muscle: 'أماميات' },
+                        { id: 'rdl', name: 'ديدليفت روماني بالبار', en: 'Romanian Deadlift (RDL)', muscle: 'خلفيات وأرداف' },
+                        { id: 'leg_curl', name: 'مرجحة خلفيات بالجهاز', en: 'Leg Curl Machine', muscle: 'خلفيات' },
+                        { id: 'calf_raise', name: 'سمانة واقف بالجهاز', en: 'Standing Calf Raises', muscle: 'سمانة' },
+                        { id: 'cable_crunch', name: 'طحن بطن بالكابل', en: 'Cable Rope Crunches', muscle: 'بطن' }
+                    ]
+                }
+            ],
+            4: [
+                {
+                    title: 'اليوم 1: علوي A (تركيز قوة)',
+                    muscles: 'الصدر، الظهر، الأكتاف، الذراعين',
+                    days: [
+                        { id: 'bb_bench', name: 'بنش برس بالبار مستوي', en: 'Barbell Bench Press', muscle: 'صدر' },
+                        { id: 'bb_row', name: 'تجديف بالبار منحني', en: 'Barbell Bent-Over Row', muscle: 'ظهر' },
+                        { id: 'ohp_db', name: 'ضغط أكتاف بالدمبل', en: 'Dumbbell Overhead Press', muscle: 'أكتاف' },
+                        { id: 'lat_pulldown', name: 'سحب علوي أمامي', en: 'Lat Pulldown', muscle: 'ظهر عريض' },
+                        { id: 'ez_curl', name: 'بايسبس بالبار المتعرج', en: 'EZ-Bar Curl', muscle: 'بايسبس' },
+                        { id: 'tri_pushdown', name: 'ترايسبس بالكابل', en: 'Cable Triceps Pushdown', muscle: 'ترايسبس' }
+                    ]
+                },
+                {
+                    title: 'اليوم 2: سفلي A (تركيز أماميات)',
+                    muscles: 'عضلات الفخذ الأمامية، الخلفية، السمانة، البطن',
+                    days: [
+                        { id: 'squat', name: 'سكوات بالبار', en: 'Barbell Squat', muscle: 'أماميات' },
+                        { id: 'rdl', name: 'ديدليفت روماني', en: 'Romanian Deadlift', muscle: 'خلفيات' },
+                        { id: 'leg_ext', name: 'رفرفة أمامي بالجهاز', en: 'Leg Extension', muscle: 'أماميات' },
+                        { id: 'leg_curl', name: 'مرجحة خلفي جالس', en: 'Seated Leg Curl', muscle: 'خلفيات' },
+                        { id: 'calf_raise', name: 'سمانة بالجهاز', en: 'Calf Raises', muscle: 'سمانة' },
+                        { id: 'hanging_leg', name: 'رفع أرجل معلق للبطن', en: 'Hanging Leg Raises', muscle: 'بطن سفلي' }
+                    ]
+                },
+                {
+                    title: 'اليوم 3: علوي B (تركيز ضخ دم)',
+                    muscles: 'الصدر العلوي، سمك الظهر، الكتف الجانبي والخلفي',
+                    days: [
+                        { id: 'inc_db_press', name: 'تجميع دمبل علوي', en: 'Incline Dumbbell Press', muscle: 'صدر علوي' },
+                        { id: 'seated_row', name: 'سحب أرضي بالكابل', en: 'Seated Cable Row', muscle: 'ظهر' },
+                        { id: 'lat_raise', name: 'رفرفة جانبي بالدمبل', en: 'Lateral Raises', muscle: 'كتف جانبي' },
+                        { id: 'cable_fly', name: 'تفتيح صدر بالكابل', en: 'Cable Fly', muscle: 'صدر' },
+                        { id: 'face_pull', name: 'سحب للوجه (Face Pull)', en: 'Face Pulls', muscle: 'كتف خلفي' },
+                        { id: 'hammer_curl', name: 'مرجحة مطرقة بالدمبل', en: 'Dumbbell Hammer Curl', muscle: 'ذراعين' }
+                    ]
+                },
+                {
+                    title: 'اليوم 4: سفلي B (تركيز خلفيات)',
+                    muscles: 'الخلفيات، الأرداف، الدفع بالأرجل، البطن',
+                    days: [
+                        { id: 'leg_press', name: 'دفع أرجل بالجهاز', en: 'Leg Press', muscle: 'أرجل شاملة' },
+                        { id: 'lying_curl', name: 'مرجحة خلفيات نائم', en: 'Lying Leg Curl', muscle: 'خلفيات' },
+                        { id: 'bulgarian_split', name: 'طعن بلغاري بالدمبل', en: 'Bulgarian Split Squat', muscle: 'أماميات وأرداف' },
+                        { id: 'leg_ext', name: 'رفرفة أمامي عزل', en: 'Leg Extension', muscle: 'أماميات' },
+                        { id: 'seated_calf', name: 'سمانة جالس', en: 'Seated Calf Raise', muscle: 'سمانة' },
+                        { id: 'cable_crunch', name: 'طحن بطن بالكابل', en: 'Cable Crunches', muscle: 'بطن' }
+                    ]
+                }
+            ],
+            5: [
+                {
+                    title: 'اليوم 1: صدر وبطن (Chest)',
+                    muscles: 'الصدر المستوي والعلوي والسفلي + البطن',
+                    days: [
+                        { id: 'bb_bench', name: 'بنش برس بالبار مستوي', en: 'Barbell Bench Press', muscle: 'صدر' },
+                        { id: 'inc_db_press', name: 'تجميع دمبل علوي', en: 'Incline Dumbbell Press', muscle: 'صدر علوي' },
+                        { id: 'chest_dip', name: 'متوازي للصدر السفلي', en: 'Weighted Chest Dips', muscle: 'صدر سفلي' },
+                        { id: 'cable_fly', name: 'تفتيح بالكابل للصدر', en: 'Cable Crossover Fly', muscle: 'صدر' },
+                        { id: 'cable_crunch', name: 'طحن بطن بالكابل', en: 'Cable Crunches', muscle: 'بطن' }
+                    ]
+                },
+                {
+                    title: 'اليوم 2: ظهر كامل (Back)',
+                    muscles: 'عرض الظهر، سماكة الظهر، القطنية',
+                    days: [
+                        { id: 'pullups', name: 'عقلة بوزن الجسم أو مساعد', en: 'Pull-Ups', muscle: 'ظهر عريض' },
+                        { id: 'bb_row', name: 'تجديف بالبار منحني', en: 'Barbell Row', muscle: 'ظهر' },
+                        { id: 'lat_pulldown', name: 'سحب أمامي مقبض ضيق', en: 'Close-Grip Lat Pulldown', muscle: 'مجنص' },
+                        { id: 'db_row', name: 'تجديف دمبل فردي', en: 'Single-Arm Dumbbell Row', muscle: 'ظهر' },
+                        { id: 'hyperext', name: 'قطنية على البنش', en: 'Back Extensions', muscle: 'أسفل الظهر' }
+                    ]
+                },
+                {
+                    title: 'اليوم 3: أكتاف وترابيس (Shoulders)',
+                    muscles: 'الكتف الأمامي، الجانبي، الخلفي، والترابيس',
+                    days: [
+                        { id: 'ohp_bb', name: 'ضغط أكتاف بالبار واقف', en: 'Overhead Barbell Press', muscle: 'كتف أمامي' },
+                        { id: 'lat_raise', name: 'رفرفة جانبي بالدمبل', en: 'Dumbbell Lateral Raises', muscle: 'كتف جانبي' },
+                        { id: 'cable_lat', name: 'رفرفة جانبي بالكابل فردي', en: 'Cable Lateral Raise', muscle: 'كتف جانبي' },
+                        { id: 'rev_pec', name: 'فراشة عكسي للكتف الخلفي', en: 'Reverse Pec Deck Fly', muscle: 'كتف خلفي' },
+                        { id: 'db_shrug', name: 'ترابيس بالدمبل (Shrugs)', en: 'Dumbbell Shrugs', muscle: 'ترابيس' }
+                    ]
+                },
+                {
+                    title: 'اليوم 4: أرجل كاملة (Legs)',
+                    muscles: 'الأماميات، الخلفيات، السمانة',
+                    days: [
+                        { id: 'squat', name: 'سكوات خلفي بالبار', en: 'Barbell Back Squat', muscle: 'أماميات' },
+                        { id: 'rdl', name: 'ديدليفت روماني', en: 'Romanian Deadlift', muscle: 'خلفيات' },
+                        { id: 'leg_press', name: 'دفع أرجل بالجهاز', en: 'Leg Press', muscle: 'أرجل' },
+                        { id: 'leg_ext', name: 'رفرفة أمامي بالجهاز', en: 'Leg Extension', muscle: 'أماميات' },
+                        { id: 'calf_raise', name: 'سمانة واقف', en: 'Standing Calf Raise', muscle: 'سمانة' }
+                    ]
+                },
+                {
+                    title: 'اليوم 5: ذراعين وبطن (Arms)',
+                    muscles: 'البايسبس، الترايسبس، السواعد، والبطن',
+                    days: [
+                        { id: 'ez_curl', name: 'بايسبس بالبار المتعرج', en: 'EZ-Bar Curl', muscle: 'بايسبس' },
+                        { id: 'skull_crusher', name: 'ترايسبس نائم بالبار', en: 'EZ-Bar Skullcrushers', muscle: 'ترايسبس' },
+                        { id: 'inc_curl', name: 'بايسبس على بنش مائل بالدمبل', en: 'Incline Dumbbell Curl', muscle: 'بايسبس' },
+                        { id: 'tri_pushdown', name: 'ترايسبس بوش داون بالحبل', en: 'Rope Pushdown', muscle: 'ترايسبس' },
+                        { id: 'hammer_curl', name: 'مرجحة مطرقة بالدمبل', en: 'Dumbbell Hammer Curls', muscle: 'ساعد وبايسبس' }
+                    ]
+                }
+            ]
+        };
+
+        // حفظ الحالة
+        function saveState() {
+            localStorage.setItem('fitpro_ai_state_v2', JSON.stringify(appState));
+            const indicator = document.getElementById('save-indicator');
+            indicator.classList.add('scale-105');
+            setTimeout(() => indicator.classList.remove('scale-105'), 200);
         }
-      } catch (e) {}
-    }
 
-    function switchTab(tab) {
-      const nutritionSec = document.getElementById('nutritionSection');
-      const workoutSec = document.getElementById('workoutSection');
-      const tabNutritionBtn = document.getElementById('tabNutritionBtn');
-      const tabWorkoutBtn = document.getElementById('tabWorkoutBtn');
+        // التبديل بين تبويب التغذية وتبويب التمارين
+        function switchMainTab(tab) {
+            appState.activeTab = tab;
+            saveState();
 
-      if (tab === 'nutrition') {
-        nutritionSec.classList.remove('hidden');
-        workoutSec.classList.add('hidden');
-        tabNutritionBtn.classList.add('active');
-        tabWorkoutBtn.classList.remove('active');
-      } else {
-        nutritionSec.classList.add('hidden');
-        workoutSec.classList.remove('hidden');
-        tabWorkoutBtn.classList.add('active');
-        tabNutritionBtn.classList.remove('active');
-      }
-    }
+            const secNutrition = document.getElementById('section-nutrition');
+            const secWorkouts = document.getElementById('section-workouts');
 
-    function calculateMacros() {
-      const gender = document.getElementById('gender').value;
-      const age = Number(document.getElementById('age').value) || 25;
-      const weight = Number(document.getElementById('weight').value) || 75;
-      const height = Number(document.getElementById('height').value) || 175;
-      const activity = Number(document.getElementById('activity').value) || 1.55;
-      const goal = document.getElementById('goal').value;
+            const deskNut = document.getElementById('nav-desktop-nutrition');
+            const deskWk = document.getElementById('nav-desktop-workouts');
+            const mobNut = document.getElementById('nav-mobile-nutrition');
+            const mobWk = document.getElementById('nav-mobile-workouts');
 
-      const bmr = gender === 'male'
-        ? (10 * weight) + (6.25 * height) - (5 * age) + 5
-        : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            if (tab === 'nutrition') {
+                secNutrition.classList.remove('hidden');
+                secWorkouts.classList.add('hidden');
 
-      let calories = Math.round(bmr * activity);
-      if (goal === 'cut') calories -= 400;
-      if (goal === 'bulk') calories += 350;
-      if (calories < 1200) calories = 1200;
+                deskNut.className = 'flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-emerald-500 text-[#0b0f14] shadow-glow-emerald';
+                deskWk.className = 'flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-300 hover:text-white';
 
-      const protein = Math.round(weight * 2);
-      const fats = Math.round((calories * 0.25) / 9);
-      const carbs = Math.max(50, Math.round((calories - (protein * 4 + fats * 9)) / 4));
+                mobNut.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold transition-all bg-emerald-500 text-[#0b0f14] shadow-glow-emerald';
+                mobWk.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold transition-all text-slate-300 bg-[#0b0f14] border border-[#222d3d]';
+            } else {
+                secNutrition.classList.add('hidden');
+                secWorkouts.classList.remove('hidden');
 
-      document.getElementById('caloriesOut').textContent = calories;
-      document.getElementById('proteinOut').textContent = protein + 'g';
-      document.getElementById('carbsOut').textContent = carbs + 'g';
-      document.getElementById('fatsOut').textContent = fats + 'g';
+                deskWk.className = 'flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-cyan-500 text-[#0b0f14] shadow-glow-cyan';
+                deskNut.className = 'flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-slate-300 hover:text-white';
 
-      try {
-        localStorage.setItem('fitpro_state', JSON.stringify({ gender, age, weight, height, activity, goal }));
-      } catch (e) {}
-    }
+                mobWk.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold transition-all bg-cyan-500 text-[#0b0f14] shadow-glow-cyan';
+                mobNut.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold transition-all text-slate-300 bg-[#0b0f14] border border-[#222d3d]';
 
-    (function init() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('fitpro_state') || 'null');
-        if (saved) {
-          if (saved.gender) document.getElementById('gender').value = saved.gender;
-          if (saved.age) document.getElementById('age').value = saved.age;
-          if (saved.weight) document.getElementById('weight').value = saved.weight;
-          if (saved.height) document.getElementById('height').value = saved.height;
-          if (saved.activity) document.getElementById('activity').value = saved.activity;
-          if (saved.goal) document.getElementById('goal').value = saved.goal;
+                renderWorkoutSection();
+            }
         }
-      } catch (e) {}
-      calculateMacros();
-      triggerAutoSmartlink();
 
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('service-worker.js').catch(() => {});
-      }
-    })();
-  </script>
+        // مزامنة أشرطة التمرير
+        function syncInput(field, value) {
+            const numVal = parseInt(value) || 0;
+            document.getElementById(`input-${field}`).value = numVal;
+            updateInput(field, numVal);
+        }
+
+        function syncSlider(field, value) {
+            let numVal = parseInt(value);
+            if (isNaN(numVal)) return;
+            const slider = document.getElementById(`slider-${field}`);
+            const min = parseInt(slider.min);
+            const max = parseInt(slider.max);
+            if (numVal < min) numVal = min;
+            if (numVal > max) numVal = max;
+            slider.value = numVal;
+            updateInput(field, numVal);
+        }
+
+        function updateInput(key, value) {
+            appState[key] = value;
+
+            if (key === 'goal' && (value === 'bulk' || value === 'cut')) {
+                appState.workoutGoal = value;
+            }
+            if (key === 'meals') {
+                appState.completedMeals = appState.completedMeals.filter(idx => idx < value);
+            }
+
+            saveState();
+            updateControlsUI();
+            calculateAndRenderNutrition();
+        }
+
+        function updateControlsUI() {
+            const maleBtn = document.getElementById('btn-gender-male');
+            const femaleBtn = document.getElementById('btn-gender-female');
+            if (appState.gender === 'male') {
+                maleBtn.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border font-bold text-sm transition-all bg-emerald-500/15 border-emerald-500 text-emerald-400';
+                femaleBtn.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border font-bold text-sm transition-all bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600';
+            } else {
+                femaleBtn.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border font-bold text-sm transition-all bg-emerald-500/15 border-emerald-500 text-emerald-400';
+                maleBtn.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border font-bold text-sm transition-all bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600';
+            }
+
+            ['bulk', 'cut', 'maintain'].forEach(g => {
+                const btn = document.getElementById(`btn-goal-${g}`);
+                if (appState.goal === g) {
+                    const colorClass = g === 'bulk' ? 'bg-emerald-500/15 border-emerald-500 text-emerald-400' :
+                                       g === 'cut' ? 'bg-orange-500/15 border-orange-500 text-orange-400' :
+                                       'bg-cyan-500/15 border-cyan-500 text-cyan-400';
+                    btn.className = `p-3 rounded-2xl border text-center transition-all ${colorClass}`;
+                } else {
+                    btn.className = 'p-3 rounded-2xl border text-center transition-all bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600';
+                }
+            });
+
+            [3, 4, 5, 6].forEach(m => {
+                const btn = document.getElementById(`btn-meals-${m}`);
+                if (appState.meals === m) {
+                    btn.className = 'py-2.5 rounded-xl border text-xs font-extrabold bg-cyan-500/15 border-cyan-500 text-cyan-400';
+                } else {
+                    btn.className = 'py-2.5 rounded-xl border text-xs font-extrabold bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:border-slate-600';
+                }
+            });
+        }
+
+        // حساب السعرات والماكروز
+        function calculateAndRenderNutrition() {
+            const { gender, weight, height, age, activity, goal, meals } = appState;
+
+            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+            bmr += (gender === 'male') ? 5 : -161;
+            bmr = Math.round(bmr);
+
+            const tdee = Math.round(bmr * activity);
+
+            let targetCalories = tdee;
+            let proteinMultiplier = 2.0;
+            let fatRatio = 0.25;
+            let goalText = 'وضع المحافظة على الوزن وتثبيت الكتلة العضلية';
+            let goalColor = 'text-cyan-400';
+
+            if (goal === 'bulk') {
+                targetCalories = tdee + 350;
+                proteinMultiplier = 2.1;
+                fatRatio = 0.25;
+                goalText = 'وضع الضخامة العضلية النظيفة (+350 سعرة فائض)';
+                goalColor = 'text-emerald-400';
+            } else if (goal === 'cut') {
+                targetCalories = Math.max(1300, tdee - 450);
+                proteinMultiplier = 2.4;
+                fatRatio = 0.24;
+                goalText = 'وضع التنشيف وحرق الدهون (-450 سعرة عجز مع بروتين مرتفع)';
+                goalColor = 'text-orange-400';
+            }
+
+            const proteinGrams = Math.round(weight * proteinMultiplier);
+            const proteinCals = proteinGrams * 4;
+
+            const fatCals = Math.round(targetCalories * fatRatio);
+            const fatGrams = Math.round(fatCals / 9);
+
+            const remainingCals = Math.max(200, targetCalories - (proteinCals + fatCals));
+            const carbGrams = Math.round(remainingCals / 4);
+
+            const totalMacroCals = (proteinGrams * 4) + (carbGrams * 4) + (fatGrams * 9);
+            const pctP = Math.round(((proteinGrams * 4) / totalMacroCals) * 100);
+            const pctC = Math.round(((carbGrams * 4) / totalMacroCals) * 100);
+            const pctF = Math.max(10, 100 - (pctP + pctC));
+
+            const waterLiters = (weight * 0.045).toFixed(1);
+
+            document.getElementById('display-bmr').textContent = bmr.toLocaleString('en-US');
+            document.getElementById('display-tdee').textContent = tdee.toLocaleString('en-US');
+            document.getElementById('display-target-calories').textContent = targetCalories.toLocaleString('en-US');
+
+            const badgeText = document.getElementById('goal-badge-text');
+            badgeText.textContent = goalText;
+            badgeText.className = `text-xs font-bold mt-0.5 ${goalColor}`;
+
+            document.getElementById('display-protein').textContent = proteinGrams;
+            document.getElementById('protein-ratio-note').textContent = `${proteinMultiplier} جم / كجم`;
+            document.getElementById('display-carbs').textContent = carbGrams;
+            document.getElementById('display-fats').textContent = fatGrams;
+            document.getElementById('display-water').textContent = waterLiters;
+
+            document.getElementById('pct-protein').textContent = `${pctP}%`;
+            document.getElementById('pct-carbs').textContent = `${pctC}%`;
+            document.getElementById('pct-fats').textContent = `${pctF}%`;
+            document.getElementById('bar-protein').style.width = `${pctP}%`;
+            document.getElementById('bar-carbs').style.width = `${pctC}%`;
+            document.getElementById('bar-fats').style.width = `${pctF}%`;
+
+            renderMealsDistribution(targetCalories, proteinGrams, carbGrams, fatGrams, meals);
+        }
+
+        function renderMealsDistribution(totalCals, totalP, totalC, totalF, mealCount) {
+            const container = document.getElementById('meals-container');
+            container.innerHTML = '';
+
+            const mealTemplates = {
+                3: [
+                    { name: 'الوجبة 1: الإفطار البنائي', ratio: 0.32, foods: 'بياض بيض + بيض كامل، شوفان بالحليب، حفنة مكسرات' },
+                    { name: 'الوجبة 2: غداء ما قبل التمرين', ratio: 0.38, foods: 'صدر دجاج مشوي، أرز بسمتي، خضروات سوتيه، زيت زيتون' },
+                    { name: 'الوجبة 3: عشاء الاستشفاء', ratio: 0.30, foods: 'ستيك لحم قليل الدهن أو سمك، بطاطا حلوة، سلطة خضراء' }
+                ],
+                4: [
+                    { name: 'الوجبة 1: الإفطار الصباحي', ratio: 0.25, foods: '4-5 بيضات، خبز حبوب كاملة أو شوفان، ثمرة فاكهة' },
+                    { name: 'الوجبة 2: وجبة ما قبل التمرين', ratio: 0.28, foods: 'صدر دجاج، أرز أبيض أو بطاطس مسلوقة، خضار' },
+                    { name: 'الوجبة 3: وجبة بعد التمرين', ratio: 0.27, foods: 'واي بروتين أو تونة، موز أو أرز، عسل طبيعي' },
+                    { name: 'الوجبة 4: العشاء الليلي', ratio: 0.20, foods: 'جبن قريش أو زبادي يوناني، لوز نيء، خيار' }
+                ],
+                5: [
+                    { name: 'الوجبة 1: الإفطار', ratio: 0.20, foods: 'بيض مسلوق، شوفان بالقرفة، توت أو فراولة' },
+                    { name: 'الوجبة 2: سناك الضحى', ratio: 0.18, foods: 'زبادي يوناني، حفنة جوز أو لوز، تفاحة' },
+                    { name: 'الوجبة 3: ما قبل التمرين', ratio: 0.24, foods: 'صدور دجاج، أرز بسمتي، بروكلي' },
+                    { name: 'الوجبة 4: بعد التمرين', ratio: 0.22, foods: 'سكوب بروتين + موز، أو فيليه سمك مع بطاطس' },
+                    { name: 'الوجبة 5: قبل النوم', ratio: 0.16, foods: 'جبن قريش (كازين طبيعي)، ملعقة زبدة فول سوداني' }
+                ],
+                6: [
+                    { name: 'الوجبة 1: الإفطار الأول', ratio: 0.18, foods: 'بياض بيض + شوفان، بذور شيا' },
+                    { name: 'الوجبة 2: وجبة منتصف الصباح', ratio: 0.15, foods: 'تونة مصفاة، توست أسمر، خضار' },
+                    { name: 'الوجبة 3: الغداء الأساسي', ratio: 0.20, foods: 'لحم بقري قليل الدهن، أرز، سلطة' },
+                    { name: 'الوجبة 4: قبل التمرين', ratio: 0.18, foods: 'صدر دجاج، بطاطا حلوة، قهوة سوداء' },
+                    { name: 'الوجبة 5: بعد التمرين مباشرة', ratio: 0.17, foods: 'واي بروتين، موز أو تمر، شوفان' },
+                    { name: 'الوجبة 6: العشاء الخفيف', ratio: 0.12, foods: 'زبادي يوناني أو جبن قريش، حفنة مكسرات' }
+                ]
+            };
+
+            const plan = mealTemplates[mealCount] || mealTemplates[4];
+            let eatenCalories = 0;
+
+            plan.forEach((meal, idx) => {
+                const mCals = Math.round(totalCals * meal.ratio);
+                const mP = Math.round(totalP * meal.ratio);
+                const mC = Math.round(totalC * meal.ratio);
+                const mF = Math.round(totalF * meal.ratio);
+                const isDone = appState.completedMeals.includes(idx);
+
+                if (isDone) eatenCalories += mCals;
+
+                const card = document.createElement('div');
+                card.onclick = () => toggleMealDone(idx);
+                card.className = `cursor-pointer p-4 rounded-2xl border transition-all duration-200 select-none ${
+                    isDone 
+                    ? 'bg-emerald-500/10 border-emerald-500/50' 
+                    : 'bg-[#0b0f14] border-[#222d3d] hover:border-slate-600'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-5 h-5 rounded-md flex items-center justify-center border transition-colors ${
+                                isDone ? 'bg-emerald-500 border-emerald-500 text-[#0b0f14]' : 'border-slate-600 bg-[#131922]'
+                            }">
+                                ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' : ''}
+                            </div>
+                            <h4 class="text-sm font-extrabold ${isDone ? 'text-emerald-300 line-through' : 'text-white'}">${meal.name}</h4>
+                        </div>
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-lg bg-[#131922] text-emerald-400 border border-[#222d3d] shrink-0">${mCals} سعرة</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mb-3 leading-relaxed">${meal.foods}</p>
+                    <div class="flex items-center justify-between text-[11px] font-bold pt-2 border-t border-[#222d3d]/80">
+                        <span class="text-cyan-400">بروتين: ${mP}g</span>
+                        <span class="text-orange-400">كارب: ${mC}g</span>
+                        <span class="text-amber-300">دهون: ${mF}g</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            const completedCount = appState.completedMeals.length;
+            document.getElementById('meals-progress-text').textContent = `${completedCount} / ${mealCount} وجبات مكتملة`;
+            document.getElementById('eaten-badge').textContent = `المستهلك: ${eatenCalories.toLocaleString('en-US')} سعرة`;
+
+            const circumference = 477.5;
+            const progressRatio = completedCount > 0 ? Math.min(1, eatenCalories / totalCals) : 0.78;
+            const offset = circumference - (progressRatio * circumference);
+            document.getElementById('calories-ring').style.strokeDashoffset = offset;
+        }
+
+        function toggleMealDone(index) {
+            const pos = appState.completedMeals.indexOf(index);
+            if (pos === -1) {
+                appState.completedMeals.push(index);
+            } else {
+                appState.completedMeals.splice(pos, 1);
+            }
+            saveState();
+            calculateAndRenderNutrition();
+        }
+
+        // ==================== منطق قسم برامج التمارين والرسوم التوضيحية ====================
+
+        function setWorkoutGoal(goal) {
+            appState.workoutGoal = goal;
+            saveState();
+            renderWorkoutSection();
+        }
+
+        function setWorkoutSplit(split) {
+            appState.workoutSplit = split;
+            appState.selectedDayIndex = 0;
+            saveState();
+            renderWorkoutSection();
+        }
+
+        function selectWorkoutDay(idx) {
+            appState.selectedDayIndex = idx;
+            saveState();
+            renderWorkoutSection();
+        }
+
+        function renderWorkoutSection() {
+            const { workoutGoal, workoutSplit, selectedDayIndex } = appState;
+
+            const btnBulk = document.getElementById('wk-goal-bulk');
+            const btnCut = document.getElementById('wk-goal-cut');
+            if (workoutGoal === 'bulk') {
+                btnBulk.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-emerald-500 text-[#0b0f14]';
+                btnCut.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:text-white';
+            } else {
+                btnCut.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-orange-500 text-[#0b0f14]';
+                btnBulk.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:text-white';
+            }
+
+            [3, 4, 5].forEach(s => {
+                const btn = document.getElementById(`wk-split-${s}`);
+                if (workoutSplit === s) {
+                    btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-cyan-500 text-[#0b0f14]';
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all text-slate-400 hover:text-white';
+                }
+            });
+
+            const programDays = workoutPrograms[workoutSplit];
+            const safeDayIdx = selectedDayIndex < programDays.length ? selectedDayIndex : 0;
+            const currentDay = programDays[safeDayIdx];
+
+            const daysTabsContainer = document.getElementById('workout-days-tabs');
+            daysTabsContainer.innerHTML = '';
+            programDays.forEach((day, idx) => {
+                const isActive = idx === safeDayIdx;
+                const tabBtn = document.createElement('button');
+                tabBtn.onclick = () => selectWorkoutDay(idx);
+                tabBtn.className = `px-4 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap border transition-all ${
+                    isActive 
+                    ? 'bg-cyan-500/15 border-cyan-500 text-cyan-400' 
+                    : 'bg-[#0b0f14] border-[#222d3d] text-slate-400 hover:text-white'
+                }`;
+                tabBtn.textContent = day.title;
+                daysTabsContainer.appendChild(tabBtn);
+            });
+
+            document.getElementById('day-focus-badge').textContent = `جدول ${workoutSplit} أيام • ${workoutGoal === 'bulk' ? 'تضخيم عضلي' : 'تنشيف وحرق دهون'}`;
+            document.getElementById('day-title').textContent = currentDay.title;
+            document.getElementById('day-muscles').textContent = `العضلات المستهدفة: ${currentDay.muscles}`;
+
+            const cardioBox = document.getElementById('cardio-box');
+            const cardioRec = document.getElementById('cardio-recommendation');
+            const preTip = document.getElementById('pre-workout-tip');
+
+            if (workoutGoal === 'bulk') {
+                cardioBox.className = 'bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 space-y-1.5';
+                cardioRec.textContent = '15-20 دقيقة كارديو منخفض الشدة (مشي مائل أو دراجة) 3 مرات أسبوعياً للحفاظ على اللياقة القلبية دون استهلاك فائض السعرات.';
+                preTip.textContent = 'ركز على الزيادة التدريجية في الأوزان مع راحة كافية بين الجولات (2-3 دقائق للتمارين المركبة).';
+            } else {
+                cardioBox.className = 'bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 space-y-1.5';
+                cardioRec.textContent = '25-35 دقيقة كارديو متوسط الشدة بعد الحديد مباشرة أو بنظام HIIT مرتين أسبوعياً لتعزيز حرق الدهون العنيدة.';
+                preTip.textContent = 'حافظ على أوزانك الثقيلة قدر الإمكان لحماية الكتلة العضلية أثناء عجز السعرات، وقلل فترات الراحة إلى 60-75 ثانية.';
+            }
+
+            const listContainer = document.getElementById('exercises-list-container');
+            listContainer.innerHTML = '';
+
+            let completedExCount = 0;
+
+            currentDay.days.forEach((ex, exIdx) => {
+                const uniqueKey = `${workoutGoal}-${workoutSplit}-${safeDayIdx}-${exIdx}`;
+                const isExDone = !!appState.completedExercises[uniqueKey];
+                if (isExDone) completedExCount++;
+
+                const savedWeight = appState.loggedWeights[ex.id] || '';
+                const details = exerciseDetailsDB[ex.id] || { svgKey: 'bench_press', equipName: 'أوزان حرة', equipDesc: '', steps: [] };
+                const svgGraphic = exerciseSVGs[details.svgKey] || exerciseSVGs.bench_press;
+
+                const setsReps = workoutGoal === 'bulk' 
+                    ? '4 مجموعات × 8 - 10 تكرارات' 
+                    : '3 - 4 مجموعات × 12 - 15 تكرار';
+                const restTime = workoutGoal === 'bulk' ? 'راحة 2 - 3 دقائق' : 'راحة 60 - 75 ثانية';
+
+                const card = document.createElement('div');
+                card.className = `bg-[#131922] border rounded-3xl p-4 sm:p-5 transition-all ${
+                    isExDone ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-[#222d3d] hover:border-slate-700'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                        
+                        <!-- الجانب الأيمن: الصورة التوضيحية + تفاصيل التمرين -->
+                        <div class="flex items-start gap-3.5 sm:gap-4 flex-1">
+                            
+                            <!-- مربع الصورة التوضيحية (قابلة للنقر للتكبير) -->
+                            <div onclick="openExerciseModal('${ex.id}', '${ex.name}', '${ex.en}', '${ex.muscle}')" title="اضغط لتكبير الصورة وعرض طريقة الأداء" class="cursor-pointer group relative w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-[#0b0f14] border border-[#222d3d] group-hover:border-cyan-400 p-1.5 flex items-center justify-center shrink-0 overflow-hidden transition-all">
+                                ${svgGraphic}
+                                <span class="absolute bottom-1 left-1 bg-[#131922]/90 text-cyan-400 p-1 rounded-lg border border-[#222d3d] opacity-80 group-hover:opacity-100">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                                    </svg>
+                                </span>
+                            </div>
+
+                            <!-- النصوص والأزرار -->
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <h4 class="text-sm sm:text-base font-extrabold ${isExDone ? 'text-emerald-300 line-through' : 'text-white'}">${ex.name}</h4>
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${ex.muscle}</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 font-medium mt-0.5">${ex.en} • <span class="text-cyan-400">${details.equipName}</span></p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px] font-bold">
+                                    <span class="text-emerald-400 bg-[#0b0f14] px-2.5 py-1 rounded-lg border border-[#222d3d]">${setsReps}</span>
+                                    <span class="text-orange-400 bg-[#0b0f14] px-2.5 py-1 rounded-lg border border-[#222d3d]">⏱️ ${restTime}</span>
+                                </div>
+
+                                <!-- زر فتح شرح الأداء والصورة المكبرة -->
+                                <button onclick="openExerciseModal('${ex.id}', '${ex.name}', '${ex.en}', '${ex.muscle}')" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    <span>طريقة الأداء والصورة المكبرة</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- الجانب الأيسر: تسجيل الوزن + زر إتمام التمرين -->
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#222d3d] shrink-0">
+                            
+                            <!-- خانة تسجيل الوزن -->
+                            <div class="flex items-center gap-1.5 bg-[#0b0f14] px-3 py-1.5 rounded-xl border border-[#222d3d]">
+                                <label class="text-[11px] font-bold text-slate-400">الوزن:</label>
+                                <input type="number" placeholder="0" value="${savedWeight}" onchange="logExerciseWeight('${ex.id}', this.value)" class="w-12 bg-[#131922] border border-[#222d3d] focus:border-cyan-400 rounded-lg py-0.5 px-1.5 text-center text-xs font-black text-white focus:outline-none">
+                                <span class="text-[11px] font-bold text-slate-400">كجم</span>
+                            </div>
+
+                            <!-- زر تعليم التمرين كمكتمل -->
+                            <button onclick="toggleExerciseDone('${uniqueKey}')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-all ${
+                                isExDone 
+                                ? 'bg-emerald-500 border-emerald-500 text-[#0b0f14]' 
+                                : 'bg-[#0b0f14] border-[#222d3d] text-slate-300 hover:border-emerald-500/50 hover:text-emerald-400'
+                            }">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                                </svg>
+                                <span>${isExDone ? 'تم الإنجاز' : 'إتمام التمرين'}</span>
+                            </button>
+                        </div>
+
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+
+            const pct = Math.round((completedExCount / currentDay.days.length) * 100);
+            document.getElementById('workout-progress-pct').textContent = `${pct}% (${completedExCount}/${currentDay.days.length})`;
+            document.getElementById('workout-progress-bar').style.width = `${pct}%`;
+        }
+
+        // فتح نافذة شرح التمرين وتكبير الصورة
+        function openExerciseModal(exId, name, enName, muscle) {
+            const details = exerciseDetailsDB[exId] || {
+                svgKey: 'bench_press',
+                equipName: 'أوزان حرة',
+                equipDesc: 'استخدم وزناً مناسباً يسمح لك بأداء الحركة بتحكم كامل.',
+                steps: ['حافظ على استقامة ظهرك وثبات جسمك طوال التمرين.', 'تنفس بانتظام أثناء رفع وخفض الوزن.']
+            };
+
+            document.getElementById('modal-ex-muscle').textContent = `العضلة: ${muscle}`;
+            document.getElementById('modal-ex-equip-badge').textContent = details.equipName;
+            document.getElementById('modal-ex-title').textContent = name;
+            document.getElementById('modal-ex-en').textContent = enName;
+            document.getElementById('modal-ex-svg').innerHTML = exerciseSVGs[details.svgKey] || exerciseSVGs.bench_press;
+            document.getElementById('modal-ex-equip-desc').textContent = details.equipDesc;
+
+            const stepsList = document.getElementById('modal-ex-steps');
+            stepsList.innerHTML = '';
+            details.steps.forEach(stepText => {
+                const li = document.createElement('li');
+                li.textContent = stepText;
+                stepsList.appendChild(li);
+            });
+
+            document.getElementById('exercise-modal').classList.remove('hidden');
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('exercise-modal').classList.add('hidden');
+        }
+
+        function toggleExerciseDone(uniqueKey) {
+            if (appState.completedExercises[uniqueKey]) {
+                delete appState.completedExercises[uniqueKey];
+            } else {
+                appState.completedExercises[uniqueKey] = true;
+            }
+            saveState();
+            renderWorkoutSection();
+        }
+
+        function logExerciseWeight(exerciseId, weightVal) {
+            appState.loggedWeights[exerciseId] = weightVal;
+            saveState();
+        }
+
+        // نافذة تأكيد إعادة الضبط
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+        function confirmResetDaily() {
+            appState.completedMeals = [];
+            appState.completedExercises = {};
+            saveState();
+            calculateAndRenderNutrition();
+            renderWorkoutSection();
+            closeResetModal();
+        }
+
+        // التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('input-weight').value = appState.weight;
+            document.getElementById('slider-weight').value = appState.weight;
+            document.getElementById('input-height').value = appState.height;
+            document.getElementById('slider-height').value = appState.height;
+            document.getElementById('input-age').value = appState.age;
+            document.getElementById('slider-age').value = appState.age;
+            document.getElementById('select-activity').value = appState.activity;
+
+            updateControlsUI();
+            calculateAndRenderNutrition();
+            renderWorkoutSection();
+            switchMainTab(appState.activeTab || 'nutrition');
+        });
+    </script>
 </body>
 </html>
+```
