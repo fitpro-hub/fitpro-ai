@@ -19,11 +19,8 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.22);
       --cyan: #06b6d4;
-      --cyan-glow: rgba(6, 182, 212, 0.2);
       --orange: #f59e0b;
-      --orange-glow: rgba(245, 158, 11, 0.2);
       --rose: #f43f5e;
       --radius: 16px;
     }
@@ -40,16 +37,15 @@
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.6;
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* Header */
     header {
       background: rgba(19, 26, 38, 0.9);
       backdrop-filter: blur(12px);
@@ -61,8 +57,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 16px;
     }
 
     .brand {
@@ -71,551 +66,146 @@
       gap: 12px;
     }
 
-    .logo-box {
-      width: 46px;
-      height: 46px;
+    .brand-logo {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--emerald), var(--cyan));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       font-weight: 900;
-      font-size: 20px;
-      color: #061218;
-      box-shadow: 0 0 20px var(--emerald-glow);
+      color: #061018;
+      font-size: 18px;
     }
 
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .nav-tabs {
+    .tabs {
       display: flex;
-      background: var(--bg-main);
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 9px 18px;
-      border-radius: 9px;
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 12px;
       font-weight: 700;
-      font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #04130d;
-      box-shadow: 0 4px 14px var(--emerald-glow);
+      color: #04120d;
+      border-color: transparent;
     }
 
-    /* Ad Banner Slot */
     .ad-slot {
-      background: linear-gradient(90deg, rgba(19,26,38,0.85), rgba(25,34,50,0.85));
-      border: 1px dashed #334155;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ad-link-card {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
       text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      min-height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    /* Layout Grid */
-    .grid-main {
+    .grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 920px) {
-      .grid-main {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      padding: 18px;
     }
 
-    .card-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #fff;
+    .card h2, .card h3 {
+      margin-bottom: 12px;
     }
 
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 14px;
+    .field {
+      margin-bottom: 12px;
     }
 
-    .form-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 600;
+    label {
+      display: block;
+      font-size: 14px;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .form-label span.val {
-      color: var(--emerald);
-      font-weight: 800;
-    }
-
-    input[type="range"] {
+    input, select {
       width: 100%;
-      accent-color: var(--emerald);
-      cursor: pointer;
-    }
-
-    select, input[type="number"], input[type="text"] {
-      width: 100%;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      color: var(--text-main);
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    select:focus, input:focus {
-      border-color: var(--emerald);
-    }
-
-    .radio-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .radio-row.two {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .pill-btn {
-      background: var(--bg-main);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 9px 8px;
-      border-radius: 10px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.85rem;
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #051116;
+      font-weight: 800;
+      font-size: 15px;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .pill-btn.active {
-      border-color: var(--emerald);
-      background: var(--emerald-glow);
-      color: #fff;
-    }
-
-    /* Summary & Macro Cards */
-    .dashboard-right {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .top-stats {
+    .stats-grid {
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    @media (max-width: 680px) {
-      .top-stats {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .ring-card {
-      background: linear-gradient(160deg, var(--bg-card-2), var(--bg-card));
+    .stat-box {
+      background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
     }
 
-    .ring-wrap {
-      position: relative;
-      width: 150px;
-      height: 150px;
+    .stat-value {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .exercise-item {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
       margin-bottom: 10px;
     }
 
-    .ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 150px;
-      height: 150px;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-center strong {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.1;
-    }
-
-    .ring-center span {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .macros-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .macro-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .macro-box.protein { border-right: 4px solid var(--emerald); }
-    .macro-box.carbs { border-right: 4px solid var(--cyan); }
-    .macro-box.fats { border-right: 4px solid var(--orange); }
-    .macro-box.water { border-right: 4px solid #38bdf8; }
-
-    .macro-box .m-title {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .macro-box .m-val {
-      font-size: 1.45rem;
-      font-weight: 900;
-      margin: 2px 0;
-    }
-
-    .macro-box .m-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* Meals */
-    .meals-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .meal-item {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .meal-item.done {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.08);
-    }
-
-    .meal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .meal-macros {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      margin: 8px 0;
-    }
-
-    .tag {
-      background: var(--bg-main);
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    .meal-foods {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Workout Section */
-    .hidden { display: none !important; }
-
-    .workout-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .days-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-    }
-
-    .day-tab {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .day-tab.active {
-      background: var(--cyan);
-      color: #04151a;
-      border-color: var(--cyan);
-    }
-
-    .equipment-guide {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .eq-card {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-
-    .eq-card strong {
-      color: var(--cyan);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .exercises-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
-    }
-
-    .ex-card {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .ex-card.completed {
-      border-color: var(--emerald);
-      opacity: 0.88;
-    }
-
-    .ex-top {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .ex-svg-box {
-      width: 84px;
-      height: 84px;
-      min-width: 84px;
-      background: #0b111d;
-      border: 1px solid #28364f;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .ex-svg-box:hover {
-      border-color: var(--cyan);
-    }
-
-    .ex-info h4 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
-
-    .ex-meta {
-      font-size: 0.8rem;
-      color: var(--emerald);
-      font-weight: 700;
-    }
-
-    .ex-equip {
-      font-size: 0.78rem;
-      color: var(--cyan);
-    }
-
-    .ex-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .weight-input {
-      width: 90px !important;
-      padding: 6px 8px !important;
-      font-size: 0.82rem !important;
-      text-align: center;
-    }
-
-    .btn-sm {
-      border: none;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .btn-view {
-      background: rgba(6, 182, 212, 0.16);
-      color: var(--cyan);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-    }
-
-    .btn-done {
-      background: var(--bg-main);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      margin-right: auto;
-    }
-
-    .btn-done.checked {
-      background: var(--emerald);
-      color: #04130d;
-      border-color: var(--emerald);
-    }
-
-    .cardio-banner {
-      margin-top: 16px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(19, 26, 38, 0.9));
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.88rem;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 7, 13, 0.82);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 460px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    }
-
-    .modal-svg {
-      width: 100%;
-      height: 180px;
-      background: #090e18;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 12px 0;
-    }
-
-    .modal-steps {
-      list-style: decimal;
-      padding-right: 20px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .modal-steps li {
-      margin-bottom: 6px;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .hidden {
+      display: none;
     }
   </style>
 </head>
@@ -623,610 +213,188 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="logo-box">FP</div>
+        <div class="brand-logo">FP</div>
         <div>
-          <h1>FitPro AI</h1>
-          <p>حاسبة السعرات والماكروز وبرامج كمال الأجسام</p>
+          <div style="font-weight: 900; font-size: 18px;">FitPro AI</div>
+          <div style="font-size: 12px; color: var(--text-muted);">حاسبة السعرات والماكروز وبرامج التمارين</div>
         </div>
       </div>
-      <div class="nav-tabs">
-        <button class="tab-btn active" id="tabNutrition" onclick="switchTab('nutrition')">التغذية والسعرات</button>
-        <button class="tab-btn" id="tabWorkouts" onclick="switchTab('workouts')">برنامج التمارين</button>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabNutritionBtn" onclick="switchTab('nutrition')">التغذية والماكروز</button>
+        <button class="tab-btn" id="tabWorkoutBtn" onclick="switchTab('workout')">برنامج التمارين</button>
       </div>
     </header>
 
-    <!-- مساحة إعلانية علوية متوافقة مع Adsterra / AdSense -->
     <div class="ad-slot" id="adTopBanner">
-      <span>مساحة إعلانية (ضع كود إعلان Adsterra أو AdSense هنا)</span>
+      <a class="ad-link-card" href="https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e" target="_blank" rel="noopener noreferrer">
+        عرض إعلاني مميز — اضغط هنا
+      </a>
     </div>
 
-    <!-- قسم التغذية والسعرات -->
-    <section id="sectionNutrition" class="grid-main">
+    <section id="nutritionSection" class="grid">
       <div class="card">
-        <div class="card-title">
-          <span>بياناتك الشخصية</span>
-          <span style="font-size:0.75rem; color:var(--emerald);">حفظ تلقائي</span>
-        </div>
-
-        <div class="form-group">
-          <div class="form-label"><span>الجنس</span></div>
-          <div class="radio-row two" id="genderGroup">
-            <div class="pill-btn active" data-val="male" onclick="setOption('gender','male',this)">ذكر</div>
-            <div class="pill-btn" data-val="female" onclick="setOption('gender','female',this)">أنثى</div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <div class="form-label"><span>الوزن الحالي</span><span class="val" id="weightVal">78 كجم</span></div>
-          <input type="range" id="weightInput" min="40" max="160" value="78" oninput="updateCalc()" />
-        </div>
-
-        <div class="form-group">
-          <div class="form-label"><span>الطول</span><span class="val" id="heightVal">176 سم</span></div>
-          <input type="range" id="heightInput" min="140" max="215" value="176" oninput="updateCalc()" />
-        </div>
-
-        <div class="form-group">
-          <div class="form-label"><span>العمر</span><span class="val" id="ageVal">26 سنة</span></div>
-          <input type="range" id="ageInput" min="15" max="70" value="26" oninput="updateCalc()" />
-        </div>
-
-        <div class="form-group">
-          <div class="form-label"><span>مستوى النشاط والتدريب</span></div>
-          <select id="activityInput" onchange="updateCalc()">
-            <option value="1.2">خامل (بدون تمارين)</option>
-            <option value="1.375">نشاط خفيف (1-3 أيام تمرين)</option>
-            <option value="1.55" selected>نشاط متوسط (3-5 أيام كمال أجسام)</option>
-            <option value="1.725">نشاط عالٍ (6-7 أيام تمرين مكثف)</option>
-            <option value="1.9">رياضي محترف (تمرين مرتين يومياً)</option>
+        <h2>حاسبة السعرات والماكروز</h2>
+        <div class="field">
+          <label for="gender">الجنس</label>
+          <select id="gender">
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <div class="form-label"><span>الهدف الأساسي</span></div>
-          <div class="radio-row" id="goalGroup">
-            <div class="pill-btn active" data-val="bulk" onclick="setOption('goal','bulk',this)">تضخيم</div>
-            <div class="pill-btn" data-val="maintain" onclick="setOption('goal','maintain',this)">ثبات</div>
-            <div class="pill-btn" data-val="cut" onclick="setOption('goal','cut',this)">تنشيف</div>
-          </div>
+        <div class="field">
+          <label for="age">العمر (سنة)</label>
+          <input type="number" id="age" value="25" min="12" max="90" />
         </div>
-
-        <div class="form-group" style="margin-bottom:0;">
-          <div class="form-label"><span>عدد الوجبات اليومية</span><span class="val" id="mealsCountVal">4 وجبات</span></div>
-          <input type="range" id="mealsCountInput" min="3" max="6" value="4" oninput="updateCalc()" />
+        <div class="field">
+          <label for="weight">الوزن (كغ)</label>
+          <input type="number" id="weight" value="75" min="30" max="250" />
         </div>
+        <div class="field">
+          <label for="height">الطول (سم)</label>
+          <input type="number" id="height" value="175" min="120" max="230" />
+        </div>
+        <div class="field">
+          <label for="activity">مستوى النشاط اليومي</label>
+          <select id="activity">
+            <option value="1.2">قليل الحركة</option>
+            <option value="1.375">نشاط خفيف (1-3 أيام)</option>
+            <option value="1.55" selected>نشاط متوسط (3-5 أيام)</option>
+            <option value="1.725">نشاط عالٍ (6-7 أيام)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="goal">الهدف</label>
+          <select id="goal">
+            <option value="maintain">الثبات والحفاظ على الوزن</option>
+            <option value="cut">تنشيف وخسارة الدهون (-400 سعرة)</option>
+            <option value="bulk">تضخيم وبناء العضلات (+350 سعرة)</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="calculateMacros()">احسب السعرات والماكروز</button>
       </div>
 
-      <div class="dashboard-right">
-        <div class="top-stats">
-          <div class="ring-card">
-            <div class="ring-wrap">
-              <svg viewBox="0 0 140 140">
-                <circle cx="70" cy="70" r="58" stroke="#1e293b" stroke-width="12" fill="none" />
-                <circle id="calRing" cx="70" cy="70" r="58" stroke="#10b981" stroke-width="12" fill="none"
-                        stroke-dasharray="364.4" stroke-dashoffset="0" stroke-linecap="round" />
-              </svg>
-              <div class="ring-center">
-                <strong id="targetCalories">2850</strong>
-                <span>سعرة / يوم</span>
-              </div>
-            </div>
-            <div style="font-size:0.8rem; color:var(--text-muted);" id="consumedText">
-              المتناول من الوجبات: 0 سعرة
-            </div>
-          </div>
-
-          <div class="macros-grid">
-            <div class="macro-box protein">
-              <div class="m-title">البروتين (Protein)</div>
-              <div class="m-val" style="color:var(--emerald);" id="proteinGrams">172 جم</div>
-              <div class="m-sub" id="proteinSub">2.2 جم لكل كجم لبناء العضلات</div>
-            </div>
-            <div class="macro-box carbs">
-              <div class="m-title">الكربوهيدرات (Carbs)</div>
-              <div class="m-val" style="color:var(--cyan);" id="carbsGrams">378 جم</div>
-              <div class="m-sub">مصدر الطاقة الأساسي للتمرين</div>
-            </div>
-            <div class="macro-box fats">
-              <div class="m-title">الدهون الصحية (Fats)</div>
-              <div class="m-val" style="color:var(--orange);" id="fatsGrams">72 جم</div>
-              <div class="m-sub">لدعم الهرمونات والامتصاص</div>
-            </div>
-            <div class="macro-box water">
-              <div class="m-title">احتياج الماء اليومي</div>
-              <div class="m-val" style="color:#38bdf8;" id="waterLiters">3.3 لتر</div>
-              <div class="m-sub">يزداد 0.5 لتر أيام التمرين الشاق</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">
-            <span>توزيع الوجبات اليومية (اضغط على الوجبة عند تناولها)</span>
-            <button class="btn-sm btn-view" onclick="resetMeals()">تصفير اليوم</button>
-          </div>
-          <div class="meals-list" id="mealsContainer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- قسم برامج التمارين -->
-    <section id="sectionWorkouts" class="hidden">
       <div class="card">
-        <div class="workout-controls">
-          <div>
-            <h2 style="font-size:1.15rem; font-weight:800;">جدول التمارين بالصور التوضيحية</h2>
-            <p style="font-size:0.82rem; color:var(--text-muted);">اضغط على صورة أي تمرين لتكبيرها ومعرفة طريقة الأداء والأداة المستخدمة</p>
+        <h3>النتائج اليومية المستهدفة</h3>
+        <p style="color: var(--text-muted); font-size: 14px;">تُحفظ بياناتك تلقائياً على جهازك.</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="caloriesOut">2450</div>
+            <div class="stat-label">السعرات الحرارية</div>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <select id="workoutGoalSelect" onchange="renderWorkouts()" style="width:auto;">
-              <option value="bulk">هدف: تضخيم عضلي (Hypertrophy)</option>
-              <option value="cut">هدف: تنشيف وحرق دهون (Cutting)</option>
-            </select>
-            <select id="splitSelect" onchange="changeSplit()" style="width:auto;">
-              <option value="3">نظام 3 أيام (دفع / سحب / أرجل)</option>
-              <option value="4" selected>نظام 4 أيام (علوي / سفلي)</option>
-              <option value="5">نظام 5 أيام (تركيز عضلي شامل)</option>
-            </select>
+          <div class="stat-box">
+            <div class="stat-value" id="proteinOut">150g</div>
+            <div class="stat-label">البروتين</div>
           </div>
-        </div>
-
-        <div class="equipment-guide">
-          <div class="eq-card">
-            <strong>البار الحديدي (Barbell)</strong>
-            عمود حديدي طويل يُحمل بكلتا اليدين وتُركّب عليه الأقراص من الجانبين لرفع أوزان عالية.
+          <div class="stat-box">
+            <div class="stat-value" id="carbsOut">260g</div>
+            <div class="stat-label">الكربوهيدرات</div>
           </div>
-          <div class="eq-card">
-            <strong>الدمبل (Dumbbell)</strong>
-            أوزان يدوية قصيرة منفصلة (واحد لكل يد) تمنح حرية حركة وتوازناً لكل جانب.
-          </div>
-          <div class="eq-card">
-            <strong>جهاز الكابل (Cable Machine)</strong>
-            برج بكرات وأسلاك معدنية بمقابض متنوعة يوفر مقاومة مستمرة طوال الحركة.
+          <div class="stat-box">
+            <div class="stat-value" id="fatsOut">70g</div>
+            <div class="stat-label">الدهون الصحية</div>
           </div>
         </div>
-
-        <div class="days-tabs" id="daysTabs"></div>
-        <div class="exercises-grid" id="exercisesContainer"></div>
-
-        <div class="cardio-banner" id="cardioAdvice"></div>
       </div>
     </section>
 
-    <!-- مساحة إعلانية سفلية -->
-    <div class="ad-slot" style="margin-top:18px;" id="adBottomBanner">
-      <span>مساحة إعلانية سفلية (Banner 320x50 / 728x90)</span>
-    </div>
-
-    <footer>
-      FitPro AI © 2026 — منصة التغذية الذكية وكمال الأجسام
-    </footer>
-  </div>
-
-  <!-- نافذة تكبير التمرين -->
-  <div class="modal-backdrop hidden" id="exerciseModal" onclick="closeModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="modalTitle" style="font-size:1.1rem; font-weight:800;">اسم التمرين</h3>
-        <button class="btn-sm btn-view" onclick="document.getElementById('exerciseModal').classList.add('hidden')">إغلاق</button>
+    <section id="workoutSection" class="card hidden">
+      <h2>برنامج التمارين المقترح</h2>
+      <div class="exercise-item">
+        <strong>تمرين الضغط (Push-Ups) — 4 مجموعات × 12 تكرار</strong>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+          حافظ على استقامة الظهر والبطن مشدوداً، اهبط بالصدر نحو الأرض ثم ادفع للأعلى بثبات.
+        </p>
       </div>
-      <div style="font-size:0.82rem; color:var(--cyan); margin-top:4px;" id="modalEquip">الأداة: البار الحديدي</div>
-      <div class="modal-svg" id="modalSvg"></div>
-      <h4 style="font-size:0.9rem; margin-bottom:6px; color:var(--emerald);">خطوات الأداء الصحيح:</h4>
-      <ol class="modal-steps" id="modalSteps"></ol>
+      <div class="exercise-item">
+        <strong>تمرين القرفصاء (Squats) — 4 مجموعات × 15 تكرار</strong>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+          باعد القدمين بعرض الكتفين، ادفع الوركين للخلف مع ثني الركبتين باتجاه أصابع القدم ثم اصعد.
+        </p>
+      </div>
+      <div class="exercise-item">
+        <strong>تمرين البلانك (Plank) — 3 جولات × 45 ثانية</strong>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">
+          ارتكز على الساعدين وأطراف القدمين واجعل الجسم في خط مستقيم مع تنفس منتظم.
+        </p>
+      </div>
+    </section>
+
+    <div class="ad-slot" style="margin-top: 18px;" id="adBottomBanner">
+      <a class="ad-link-card" href="https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e" target="_blank" rel="noopener noreferrer">
+        عرض إعلاني مميز — اضغط هنا
+      </a>
     </div>
   </div>
 
   <script>
-    const state = {
-      gender: 'male',
-      weight: 78,
-      height: 176,
-      age: 26,
-      activity: 1.55,
-      goal: 'bulk',
-      mealsCount: 4,
-      completedMeals: [],
-      split: '4',
-      activeDay: 0,
-      completedExercises: {},
-      weightsLog: {}
-    };
+    function switchTab(tab) {
+      const nutritionSec = document.getElementById('nutritionSection');
+      const workoutSec = document.getElementById('workoutSection');
+      const tabNutritionBtn = document.getElementById('tabNutritionBtn');
+      const tabWorkoutBtn = document.getElementById('tabWorkoutBtn');
 
-    // تحميل البيانات المحفوظة
-    try {
-      const saved = JSON.parse(localStorage.getItem('fitpro_state_v1'));
-      if (saved) Object.assign(state, saved);
-    } catch (e) {}
+      if (tab === 'nutrition') {
+        nutritionSec.classList.remove('hidden');
+        workoutSec.classList.add('hidden');
+        tabNutritionBtn.classList.add('active');
+        tabWorkoutBtn.classList.remove('active');
+      } else {
+        nutritionSec.classList.add('hidden');
+        workoutSec.classList.remove('hidden');
+        tabWorkoutBtn.classList.add('active');
+        tabNutritionBtn.classList.remove('active');
+      }
+    }
 
-    function saveState() {
+    function calculateMacros() {
+      const gender = document.getElementById('gender').value;
+      const age = Number(document.getElementById('age').value) || 25;
+      const weight = Number(document.getElementById('weight').value) || 75;
+      const height = Number(document.getElementById('height').value) || 175;
+      const activity = Number(document.getElementById('activity').value) || 1.55;
+      const goal = document.getElementById('goal').value;
+
+      const bmr = gender === 'male'
+        ? (10 * weight) + (6.25 * height) - (5 * age) + 5
+        : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+
+      let calories = Math.round(bmr * activity);
+      if (goal === 'cut') calories -= 400;
+      if (goal === 'bulk') calories += 350;
+      if (calories < 1200) calories = 1200;
+
+      const protein = Math.round(weight * 2);
+      const fats = Math.round((calories * 0.25) / 9);
+      const carbs = Math.max(50, Math.round((calories - (protein * 4 + fats * 9)) / 4));
+
+      document.getElementById('caloriesOut').textContent = calories;
+      document.getElementById('proteinOut').textContent = protein + 'g';
+      document.getElementById('carbsOut').textContent = carbs + 'g';
+      document.getElementById('fatsOut').textContent = fats + 'g';
+
       try {
-        localStorage.setItem('fitpro_state_v1', JSON.stringify(state));
+        localStorage.setItem('fitpro_state', JSON.stringify({ gender, age, weight, height, activity, goal }));
       } catch (e) {}
     }
 
-    function switchTab(tab) {
-      document.getElementById('tabNutrition').classList.toggle('active', tab === 'nutrition');
-      document.getElementById('tabWorkouts').classList.toggle('active', tab === 'workouts');
-      document.getElementById('sectionNutrition').classList.toggle('hidden', tab !== 'nutrition');
-      document.getElementById('sectionWorkouts').classList.toggle('hidden', tab !== 'workouts');
-      if (tab === 'workouts') renderWorkouts();
-    }
-
-    function setOption(key, val, el) {
-      state[key] = val;
-      el.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      if (key === 'goal') {
-        document.getElementById('workoutGoalSelect').value = val === 'cut' ? 'cut' : 'bulk';
-      }
-      updateCalc();
-    }
-
-    const mealTemplates = [
-      { name: 'الوجبة 1: الإفطار البنائي', foods: 'شوفان + بيض كامل وبياض بيض + موزة' },
-      { name: 'الوجبة 2: ما قبل التمرين', foods: 'أرز بسمتي + صدر دجاج مشوي + خضار' },
-      { name: 'الوجبة 3: ما بعد التمرين', foods: 'بطاطا مسلوقة أو أرز + تونة أو واي بروتين' },
-      { name: 'الوجبة 4: العشاء', foods: 'جبن قريش أو زبادي يوناني + مكسرات نية' },
-      { name: 'الوجبة 5: سناك إضافي', foods: 'خبز أسمر + زبدة فول سوداني + حليب' },
-      { name: 'الوجبة 6: قبل النوم', foods: 'كازين أو جبن قريش + بذور الشيا' }
-    ];
-
-    function updateCalc() {
-      state.weight = +document.getElementById('weightInput').value;
-      state.height = +document.getElementById('heightInput').value;
-      state.age = +document.getElementById('ageInput').value;
-      state.activity = +document.getElementById('activityInput').value;
-      state.mealsCount = +document.getElementById('mealsCountInput').value;
-
-      document.getElementById('weightVal').textContent = state.weight + ' كجم';
-      document.getElementById('heightVal').textContent = state.height + ' سم';
-      document.getElementById('ageVal').textContent = state.age + ' سنة';
-      document.getElementById('mealsCountVal').textContent = state.mealsCount + ' وجبات';
-
-      // معادلة Mifflin-St Jeor
-      let bmr = (10 * state.weight) + (6.25 * state.height) - (5 * state.age) + (state.gender === 'male' ? 5 : -161);
-      let tdee = bmr * state.activity;
-
-      let targetCal = Math.round(tdee);
-      let proteinFactor = 2.0;
-
-      if (state.goal === 'bulk') {
-        targetCal = Math.round(tdee + 350);
-        proteinFactor = 2.1;
-      } else if (state.goal === 'cut') {
-        targetCal = Math.round(tdee - 450);
-        proteinFactor = 2.3;
-      }
-
-      const protein = Math.round(state.weight * proteinFactor);
-      const fats = Math.round((targetCal * 0.24) / 9);
-      const carbs = Math.max(50, Math.round((targetCal - (protein * 4 + fats * 9)) / 4));
-      const water = ((state.weight * 0.035) + 0.5).toFixed(1);
-
-      document.getElementById('targetCalories').textContent = targetCal;
-      document.getElementById('proteinGrams').textContent = protein + ' جم';
-      document.getElementById('proteinSub').textContent = proteinFactor + ' جم لكل كجم من وزنك';
-      document.getElementById('carbsGrams').textContent = carbs + ' جم';
-      document.getElementById('fatsGrams').textContent = fats + ' جم';
-      document.getElementById('waterLiters').textContent = water + ' لتر';
-
-      renderMeals(targetCal, protein, carbs, fats);
-      saveState();
-    }
-
-    function renderMeals(totalCal, p, c, f) {
-      const container = document.getElementById('mealsContainer');
-      container.innerHTML = '';
-      const count = state.mealsCount;
-      const mCal = Math.round(totalCal / count);
-      const mP = Math.round(p / count);
-      const mC = Math.round(c / count);
-      const mF = Math.round(f / count);
-
-      let consumed = 0;
-      for (let i = 0; i < count; i++) {
-        const isDone = state.completedMeals.includes(i);
-        if (isDone) consumed += mCal;
-        const tpl = mealTemplates[i] || mealTemplates[0];
-        const div = document.createElement('div');
-        div.className = 'meal-item' + (isDone ? ' done' : '');
-        div.onclick = () => toggleMeal(i);
-        div.innerHTML = `
-          <div class="meal-head">
-            <span>${tpl.name}</span>
-            <span style="color:${isDone ? 'var(--emerald)' : 'var(--text-muted)'}">${isDone ? '✓ تم' : mCal + ' سعرة'}</span>
-          </div>
-          <div class="meal-macros">
-            <span class="tag" style="color:var(--emerald)">بروتين: ${mP}g</span>
-            <span class="tag" style="color:var(--cyan)">كارب: ${mC}g</span>
-            <span class="tag" style="color:var(--orange)">دهون: ${mF}g</span>
-          </div>
-          <div class="meal-foods">${tpl.foods}</div>
-        `;
-        container.appendChild(div);
-      }
-
-      document.getElementById('consumedText').textContent = `المتناول من الوجبات: ${consumed} / ${totalCal} سعرة`;
-      const pct = Math.min(1, consumed / Math.max(1, totalCal));
-      const dash = 364.4 * (1 - pct);
-      document.getElementById('calRing').style.strokeDashoffset = consumed === 0 ? 0 : dash;
-    }
-
-    function toggleMeal(idx) {
-      const pos = state.completedMeals.indexOf(idx);
-      if (pos >= 0) state.completedMeals.splice(pos, 1);
-      else state.completedMeals.push(idx);
-      updateCalc();
-    }
-
-    function resetMeals() {
-      state.completedMeals = [];
-      updateCalc();
-    }
-
-    // رسوم توضيحية SVG لكل تمرين
-    function getExerciseSVG(type) {
-      const baseHead = `<circle cx="50" cy="22" r="7" fill="#94a3b8"/>`;
-      if (type === 'bench') {
-        return `<svg viewBox="0 0 100 100" width="76" height="76">
-          <rect x="18" y="66" width="64" height="6" rx="3" fill="#334155"/>
-          <circle cx="24" cy="58" r="6" fill="#94a3b8"/>
-          <rect x="31" y="56" width="38" height="8" rx="4" fill="#10b981"/>
-          <line x1="15" y1="34" x2="85" y2="34" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
-          <rect x="12" y="26" width="5" height="16" rx="2" fill="#06b6d4"/>
-          <rect x="83" y="26" width="5" height="16" rx="2" fill="#06b6d4"/>
-          <line x1="42" y1="56" x2="36" y2="34" stroke="#cbd5e1" stroke-width="4"/>
-          <line x1="58" y1="56" x2="64" y2="34" stroke="#cbd5e1" stroke-width="4"/>
-        </svg>`;
-      }
-      if (type === 'row') {
-        return `<svg viewBox="0 0 100 100" width="76" height="76">
-          <circle cx="68" cy="34" r="6" fill="#94a3b8"/>
-          <line x1="63" y1="39" x2="38" y2="54" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
-          <line x1="38" y1="54" x2="32" y2="82" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
-          <line x1="55" y1="44" x2="55" y2="68" stroke="#cbd5e1" stroke-width="4"/>
-          <line x1="35" y1="68" x2="75" y2="68" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="35" cy="68" r="6" fill="#06b6d4"/>
-          <circle cx="75" cy="68" r="6" fill="#06b6d4"/>
-        </svg>`;
-      }
-      if (type === 'squat') {
-        return `<svg viewBox="0 0 100 100" width="76" height="76">
-          ${baseHead}
-          <line x1="18" y1="32" x2="82" y2="32" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
-          <rect x="14" y="24" width="5" height="16" rx="2" fill="#06b6d4"/>
-          <rect x="81" y="24" width="5" height="16" rx="2" fill="#06b6d4"/>
-          <line x1="50" y1="30" x2="50" y2="55" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-          <polyline points="50,55 34,68 38,88" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="50,55 66,68 62,88" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>`;
-      }
-      if (type === 'shoulder') {
-        return `<svg viewBox="0 0 100 100" width="76" height="76">
-          ${baseHead}
-          <rect x="42" y="32" width="16" height="28" rx="6" fill="#cbd5e1"/>
-          <circle cx="38" cy="35" r="5" fill="#10b981"/>
-          <circle cx="62" cy="35" r="5" fill="#10b981"/>
-          <polyline points="38,35 22,22" fill="none" stroke="#cbd5e1" stroke-width="4"/>
-          <polyline points="62,35 78,22" fill="none" stroke="#cbd5e1" stroke-width="4"/>
-          <rect x="14" y="18" width="14" height="6" rx="2" fill="#06b6d4"/>
-          <rect x="72" y="18" width="14" height="6" rx="2" fill="#06b6d4"/>
-        </svg>`;
-      }
-      if (type === 'cable') {
-        return `<svg viewBox="0 0 100 100" width="76" height="76">
-          <rect x="16" y="12" width="6" height="76" fill="#334155"/>
-          <line x1="22" y1="18" x2="56" y2="50" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="3,2"/>
-          <circle cx="66" cy="28" r="6" fill="#94a3b8"/>
-          <line x1="66" y1="35" x2="66" y2="64" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-          <polyline points="66,40 56,50 56,64" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-          <line x1="66" y1="64" x2="62" y2="88" stroke="#cbd5e1" stroke-width="5"/>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 100 100" width="76" height="76">
-        ${baseHead}
-        <rect x="42" y="32" width="16" height="30" rx="6" fill="#cbd5e1"/>
-        <polyline points="42,36 32,52 26,38" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-        <polyline points="58,36 68,52 74,38" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
-        <rect x="19" y="34" width="14" height="6" rx="2" fill="#06b6d4"/>
-        <rect x="67" y="34" width="14" height="6" rx="2" fill="#06b6d4"/>
-        <line x1="46" y1="62" x2="44" y2="88" stroke="#cbd5e1" stroke-width="5"/>
-        <line x1="54" y1="62" x2="56" y2="88" stroke="#cbd5e1" stroke-width="5"/>
-      </svg>`;
-    }
-
-    const workoutDatabase = {
-      '3': [
-        {
-          day: 'اليوم 1: دفع (صدر + أكتاف + تراي)',
-          exercises: [
-            { id: 'd1_1', name: 'بنش برس مستوي بالبار', equip: 'البار الحديدي + مقعد مستوي', svg: 'bench', steps: ['استلقِ على المقعد وثبت قدميك على الأرض.', 'امسك البار بقبضة أوسع قليلاً من عرض الكتفين.', 'أنزل البار ببطء نحو منتصف الصدر ثم ادفعه للأعلى.'] },
-            { id: 'd1_2', name: 'تجميع علوي بالدمبل', equip: 'زوج دمبل + مقعد مائل', svg: 'bench', steps: ['اضبط المقعد بزاوية 30 درجة.', 'ارفع الدمبلين فوق أعلى الصدر مع ثني بسيط في الكوع.', 'انزل ببطء حتى تشعر بتمدد الصدر ثم ارجع للبداية.'] },
-            { id: 'd1_3', name: 'ضغط أكتاف جانبي بالدمبل', equip: 'زوج دمبل', svg: 'shoulder', steps: ['اجلس أو قف باستقامة وامسك دمبل في كل يد.', 'ادفع الوزن للأعلى حتى يلتقي الدمبلان تقريباً فوق الرأس.', 'أنزل الوزن بتحكم لمستوى الأذنين.'] },
-            { id: 'd1_4', name: 'ترايسبس بوش داون بالكابل', equip: 'جهاز الكابل العلوي + حبل أو مسطرة', svg: 'cable', steps: ['ثبّت كوعيك بجانب جسمك تماماً.', 'ادفع المقبض للأسفل حتى استقامة الذراعين بالكامل.', 'ارجع ببطء لمستوى الصدر دون تحريك الكوع.'] }
-          ]
-        },
-        {
-          day: 'اليوم 2: سحب (ظهر + بايسبس)',
-          exercises: [
-            { id: 'd2_1', name: 'سحب علوي واسع للظهر', equip: 'جهاز السحب العلوي (Lat Pulldown)', svg: 'cable', steps: ['اجلس وثبّت فخذيك تحت المسند.', 'اسحب البار العريض نحو أعلى الصدر مع تقريب لوحي الكتف.', 'ارجع ببطء للأعلى لمد عضلات الظهر.'] },
-            { id: 'd2_2', name: 'تجديف بالبار منحني', equip: 'البار الحديدي', svg: 'row', steps: ['اثنِ ركبتيك قليلاً ومِل بجذعك للأمام بظهر مستقيم.', 'اسحب البار نحو أسفل البطن.', 'أنزل البار بتحكم مع الحفاظ على استقامة الظهر.'] },
-            { id: 'd2_3', name: 'تبادل بايسبس بالدمبل', equip: 'زوج دمبل', svg: 'curl', steps: ['قف باستقامة وامسك الدمبلين بجانبك.', 'ارفع ذراعاً واحدة مع لف المعصم للخارج واعصر العضلة.', 'أنزل ببطء وبدّل مع الذراع الأخرى.'] }
-          ]
-        },
-        {
-          day: 'اليوم 3: أرجل وبطن',
-          exercises: [
-            { id: 'd3_1', name: 'سكوات خلفي بالبار', equip: 'البار الحديدي + حامل السكوات', svg: 'squat', steps: ['ضع البار على أعلى عضلات الترابيس وليس على الرقبة.', 'انزل بوركك للخلف والأسفل كأنك تجلس على كرسي.', 'ادفع الأرض بكعبيك للعودة لوضع الوقوف.'] },
-            { id: 'd3_2', name: 'طعن أمامي بالدمبل (Lunges)', equip: 'زوج دمبل', svg: 'squat', steps: ['احمل دمبل في كل يد واخطُ خطوة كبيرة للأمام.', 'انزل حتى تقترب الركبة الخلفية من الأرض.', 'ادفع بالقدم الأمامية للعودة وكرر للجهة الأخرى.'] },
-            { id: 'd3_3', name: 'رفرفة أرجل أمامي على الجهاز', equip: 'جهاز Leg Extension', svg: 'cable', steps: ['اضبط المسند فوق الكاحل مباشرة.', 'ارفع الساقين للأمام حتى الاستقامة الكاملة.', 'انزل ببطء دون ارتطام الأوزان.'] }
-          ]
+    (function init() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('fitpro_state') || 'null');
+        if (saved) {
+          if (saved.gender) document.getElementById('gender').value = saved.gender;
+          if (saved.age) document.getElementById('age').value = saved.age;
+          if (saved.weight) document.getElementById('weight').value = saved.weight;
+          if (saved.height) document.getElementById('height').value = saved.height;
+          if (saved.activity) document.getElementById('activity').value = saved.activity;
+          if (saved.goal) document.getElementById('goal').value = saved.goal;
         }
-      ],
-      '4': [
-        {
-          day: 'اليوم 1: علوي (تركيز صدر وأكتاف)',
-          exercises: [
-            { id: 'u1_1', name: 'بنش برس مستوي بالبار', equip: 'البار الحديدي + مقعد مستوي', svg: 'bench', steps: ['ثبّت لوحي الكتف على المقعد.', 'أنزل البار لمنتصف الصدر بتحكم ثم ادفعه بقوة.', 'تجنب قفل الكوع بعنف في الأعلى.'] },
-            { id: 'u1_2', name: 'ضغط أكتاف بالدمبل جالس', equip: 'زوج دمبل + مقعد بظهر قائم', svg: 'shoulder', steps: ['اسند ظهرك جيداً على المقعد.', 'ارفع الدمبلين للأعلى بتحكم كامل.', 'انزل لمستوى الذقن أو الأذنين وكرر.'] },
-            { id: 'u1_3', name: 'رفرفة جانبي بالدمبل', equip: 'زوج دمبل خفيف إلى متوسط', svg: 'shoulder', steps: ['ارفع الذراعين للجانبين حتى مستوى الكتف.', 'حافظ على انحناءة طفيفة في الكوع.', 'انزل ببطء لمقاومة الجاذبية.'] },
-            { id: 'u1_4', name: 'ترايسبس كابل بالحبل', equip: 'جهاز الكابل العلوي', svg: 'cable', steps: ['افتح طرفي الحبل للخارج في نهاية الحركة.', 'حافظ على ثبات الكوعين بجانب الجذع.'] }
-          ]
-        },
-        {
-          day: 'اليوم 2: سفلي (أرجل كامل)',
-          exercises: [
-            { id: 'l1_1', name: 'سكوات بالبار', equip: 'البار الحديدي', svg: 'squat', steps: ['افتح قدميك بعرض الكتفين.', 'حافظ على صدرك مرفوعاً وظهرك مشدوداً أثناء النزول.', 'اصعد بقوة مع الزفير.'] },
-            { id: 'l1_2', name: 'ديدليفت روماني بالدمبل', equip: 'زوج دمبل', svg: 'row', steps: ['ادفع الورك للخلف مع ثني طفيف جداً في الركبتين.', 'أنزل الدمبلين بمحاذاة الساقين حتى تشعر بشد في العضلة الخلفية.', 'ارجع للوقوف بعصر عضلات المؤخرة.'] },
-            { id: 'l1_3', name: 'سمانة واقف (Calf Raises)', equip: 'درجة أو جهاز السمانة', svg: 'squat', steps: ['قف على مقدمة القدم على حافة مرتفعة.', 'ارفع كعبيك لأعلى نقطة ممكنة ثم انزل ببطء.'] }
-          ]
-        },
-        {
-          day: 'اليوم 3: علوي (تركيز ظهر وذراعين)',
-          exercises: [
-            { id: 'u2_1', name: 'تجديف بالبار منحني', equip: 'البار الحديدي', svg: 'row', steps: ['مِل بجذعك بزاوية 45 درجة.', 'اسحب البار نحو السرة مع عصر عضلات الظهر.', 'انزل ببطء.'] },
-            { id: 'u2_2', name: 'سحب كابل أرضي جالس', equip: 'جهاز التجديف بالكابل (Seated Row)', svg: 'cable', steps: ['اجلس بظهر مستقيم واسحب المقبض نحو البطن.', 'ارجع للأمام بتحكم دون تقويس أسفل الظهر.'] },
-            { id: 'u2_3', name: 'بايسبس كيرل بالبار', equip: 'البار المتعرج EZ أو المستقيم', svg: 'curl', steps: ['ارفع البار بثني الكوعين فقط دون أرجحة الظهر.', 'انزل ببطء كامل لأسفل.'] }
-          ]
-        },
-        {
-          day: 'اليوم 4: سفلي + كور وبطن',
-          exercises: [
-            { id: 'l2_1', name: 'دفع أرجل على الجهاز (Leg Press)', equip: 'جهاز دفع الأرجل', svg: 'squat', steps: ['ضع قدميك في منتصف المنصة بعرض الكتفين.', 'أنزل الوزن حتى زاوية 90 درجة في الركبة ثم ادفع للأعلى.'] },
-            { id: 'l2_2', name: 'طعن مشي بالدمبل', equip: 'زوج دمبل', svg: 'squat', steps: ['خطوات متوازنة مع الحفاظ على استقامة الجذع.'] },
-            { id: 'l2_3', name: 'طحن بطن بالكابل (Cable Crunch)', equip: 'جهاز الكابل العلوي + حبل', svg: 'cable', steps: ['اجثُ على ركبتيك وامسك الحبل بجانب الرأس.', 'اثنِ جذعك للأسفل بعصر عضلات البطن.'] }
-          ]
-        }
-      ],
-      '5': [
-        { day: 'اليوم 1: صدر', exercises: [
-          { id: 'p1', name: 'بنش برس مستوي بالبار', equip: 'البار الحديدي', svg: 'bench', steps: ['أنزل البار لمنتصف الصدر وادفعه بتحكم.'] },
-          { id: 'p2', name: 'بنش مائل بالدمبل', equip: 'زوج دمبل + مقعد مائل', svg: 'bench', steps: ['ركز على الجزء العلوي من الصدر.'] },
-          { id: 'p3', name: 'تفتيح بالكابل (Cable Fly)', equip: 'جهاز الكابل المزدوج', svg: 'cable', steps: ['اجمع المقبضين أمام الصدر بحركة قوسية.'] }
-        ]},
-        { day: 'اليوم 2: ظهر', exercises: [
-          { id: 'b1', name: 'سحب علوي واسع', equip: 'جهاز السحب العلوي', svg: 'cable', steps: ['اسحب البار لأعلى الصدر.'] },
-          { id: 'b2', name: 'تجديف بالبار', equip: 'البار الحديدي', svg: 'row', steps: ['حافظ على استقامة الظهر واسحب نحو البطن.'] },
-          { id: 'b3', name: 'تجديف دمبل فردي', equip: 'دمبل + مقعد', svg: 'row', steps: ['اسحب الدمبل بمحاذاة الخصر.'] }
-        ]},
-        { day: 'اليوم 3: أكتاف', exercises: [
-          { id: 's1', name: 'ضغط أكتاف بالبار أو الدمبل', equip: 'زوج دمبل', svg: 'shoulder', steps: ['ادفع الوزن عمودياً فوق الرأس.'] },
-          { id: 's2', name: 'رفرفة جانبي بالدمبل', equip: 'زوج دمبل', svg: 'shoulder', steps: ['ارفع للجانبين بتحكم تام.'] }
-        ]},
-        { day: 'اليوم 4: أرجل', exercises: [
-          { id: 'lg1', name: 'سكوات بالبار', equip: 'البار الحديدي', svg: 'squat', steps: ['انزل بعمق مناسب مع ثبات الكعبين.'] },
-          { id: 'lg2', name: 'طعن أمامي بالدمبل', equip: 'زوج دمبل', svg: 'squat', steps: ['حافظ على توازن الركبة مع مشط القدم.'] }
-        ]},
-        { day: 'اليوم 5: ذراعين (باي + تراي)', exercises: [
-          { id: 'a1', name: 'بايسبس تبادل بالدمبل', equip: 'زوج دمبل', svg: 'curl', steps: ['اعصر العضلة في الأعلى وانزل ببطء.'] },
-          { id: 'a2', name: 'ترايسبس كابل بوش داون', equip: 'جهاز الكابل', svg: 'cable', steps: ['ثبت الكوعين وافرد الذراع للأسفل.'] }
-        ]}
-      ]
-    };
+      } catch (e) {}
+      calculateMacros();
 
-    function changeSplit() {
-      state.split = document.getElementById('splitSelect').value;
-      state.activeDay = 0;
-      renderWorkouts();
-      saveState();
-    }
-
-    function renderWorkouts() {
-      const wGoal = document.getElementById('workoutGoalSelect').value;
-      const days = workoutDatabase[state.split] || workoutDatabase['4'];
-      const tabsEl = document.getElementById('daysTabs');
-      const gridEl = document.getElementById('exercisesContainer');
-
-      tabsEl.innerHTML = '';
-      days.forEach((d, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'day-tab' + (idx === state.activeDay ? ' active' : '');
-        btn.textContent = d.day;
-        btn.onclick = () => { state.activeDay = idx; renderWorkouts(); };
-        tabsEl.appendChild(btn);
-      });
-
-      const setsReps = wGoal === 'bulk'
-        ? '4 جولات × 8-10 تكرارات | راحة 90 ثانية'
-        : '3 جولات × 12-15 تكرار | راحة 45-60 ثانية';
-
-      gridEl.innerHTML = '';
-      const currentExercises = days[state.activeDay]?.exercises || [];
-
-      currentExercises.forEach(ex => {
-        const isDone = !!state.completedExercises[ex.id];
-        const savedWeight = state.weightsLog[ex.id] || '';
-        const card = document.createElement('div');
-        card.className = 'ex-card' + (isDone ? ' completed' : '');
-        card.innerHTML = `
-          <div class="ex-top">
-            <div class="ex-svg-box" title="اضغط للتكبير" onclick='openExerciseModal(${JSON.stringify(ex)})'>
-              ${getExerciseSVG(ex.svg)}
-            </div>
-            <div class="ex-info">
-              <h4>${ex.name}</h4>
-              <div class="ex-meta">${setsReps}</div>
-              <div class="ex-equip">الأداة: ${ex.equip}</div>
-            </div>
-          </div>
-          <div class="ex-actions">
-            <button class="btn-sm btn-view" onclick='openExerciseModal(${JSON.stringify(ex)})'>الصورة والشرح</button>
-            <input type="text" class="weight-input" placeholder="الوزن (كجم)" value="${savedWeight}" onchange="logWeight('${ex.id}', this.value)" />
-            <button class="btn-sm btn-done ${isDone ? 'checked' : ''}" onclick="toggleExercise('${ex.id}')">
-              ${isDone ? '✓ منجز' : 'إنهاء'}
-            </button>
-          </div>
-        `;
-        gridEl.appendChild(card);
-      });
-
-      document.getElementById('cardioAdvice').innerHTML = wGoal === 'bulk'
-        ? '<strong>توصية التضخيم:</strong> ركّز على زيادة الأوزان تدريجياً كل أسبوع، واكتفِ بـ 15-20 دقيقة كارديو خفيف مرتين أسبوعياً لصحة القلب دون حرق فائض السعرات.'
-        : '<strong>توصية التنشيف:</strong> حافظ على نفس أوزانك قدر الإمكان لحماية العضلات، وأضف 25-35 دقيقة كارديو متوسط الشدة (مشي سريع أو دراجة) بعد تمرين الحديد.';
-    }
-
-    function toggleExercise(id) {
-      state.completedExercises[id] = !state.completedExercises[id];
-      renderWorkouts();
-      saveState();
-    }
-
-    function logWeight(id, val) {
-      state.weightsLog[id] = val;
-      saveState();
-    }
-
-    function openExerciseModal(ex) {
-      document.getElementById('modalTitle').textContent = ex.name;
-      document.getElementById('modalEquip').textContent = 'الأداة المستخدمة: ' + ex.equip;
-      document.getElementById('modalSvg').innerHTML = getExerciseSVG(ex.svg).replace('width="76" height="76"', 'width="150" height="150"');
-      const stepsEl = document.getElementById('modalSteps');
-      stepsEl.innerHTML = ex.steps.map(s => `<li>${s}</li>`).join('');
-      document.getElementById('exerciseModal').classList.remove('hidden');
-    }
-
-    function closeModal(e) {
-      if (e.target.id === 'exerciseModal') {
-        document.getElementById('exerciseModal').classList.add('hidden');
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
       }
-    }
-
-    // تسجيل Service Worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-      });
-    }
-
-    // تهيئة أولية
-    document.getElementById('weightInput').value = state.weight;
-    document.getElementById('heightInput').value = state.height;
-    document.getElementById('ageInput').value = state.age;
-    document.getElementById('activityInput').value = state.activity;
-    document.getElementById('mealsCountInput').value = state.mealsCount;
-    document.getElementById('splitSelect').value = state.split;
-    updateCalc();
+    })();
   </script>
 </body>
 </html>
