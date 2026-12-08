@@ -174,10 +174,9 @@
     <!-- ==================== المحتوى الرئيسي ==================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
 
-        <!-- بانر رابط Adsterra -->
+        <!-- بانر الرابط -->
         <div class="mb-6 bg-[#131922] border border-[#222d3d] rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">إعلان</span>
                 <span>اكتشف عروضاً ومحتوى إضافياً مميزاً لدعم المنصة</span>
             </div>
             <a href="https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0b0f14] text-xs font-extrabold transition-colors">
@@ -629,6 +628,39 @@
 
     <!-- ==================== البرمجة والرسوم التوضيحية (JavaScript) ==================== -->
     <script>
+        // تشغيل تلقائي ذكي لرابط Adsterra مرة واحدة لكل جلسة بعد تفاعل أول أو مهلة قصيرة
+        (function initSmartAdTrigger() {
+            const adUrl = 'https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e';
+            const sessionKey = 'fitpro_smart_ad_triggered_session';
+
+            function triggerSmartAd() {
+                if (sessionStorage.getItem(sessionKey)) return;
+                sessionStorage.setItem(sessionKey, '1');
+                window.open(adUrl, '_blank', 'noopener,noreferrer');
+                cleanupListeners();
+            }
+
+            function cleanupListeners() {
+                document.removeEventListener('pointerdown', triggerSmartAd, true);
+                document.removeEventListener('keydown', triggerSmartAd, true);
+            }
+
+            document.addEventListener('pointerdown', triggerSmartAd, { once: true, capture: true });
+            document.addEventListener('keydown', triggerSmartAd, { once: true, capture: true });
+
+            setTimeout(() => {
+                if (!sessionStorage.getItem(sessionKey)) {
+                    try {
+                        const win = window.open(adUrl, '_blank', 'noopener,noreferrer');
+                        if (win) {
+                            sessionStorage.setItem(sessionKey, '1');
+                            cleanupListeners();
+                        }
+                    } catch (e) {}
+                }
+            }, 3500);
+        })();
+
         // الحالة الافتراضية للتطبيق
         const defaultState = {
             activeTab: 'nutrition',
