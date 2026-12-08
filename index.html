@@ -174,16 +174,6 @@
     <!-- ==================== المحتوى الرئيسي ==================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
 
-        <!-- بانر الرابط -->
-        <div class="mb-6 bg-[#131922] border border-[#222d3d] rounded-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
-                <span>اكتشف عروضاً ومحتوى إضافياً مميزاً لدعم المنصة</span>
-            </div>
-            <a href="https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0b0f14] text-xs font-extrabold transition-colors">
-                زيارة الرابط الآن
-            </a>
-        </div>
-
         <!-- ===================================================================== -->
         <!-- القسم الأول: لوحة التغذية والسعرات والماكروز                         -->
         <!-- ===================================================================== -->
@@ -426,6 +416,17 @@
                         </div>
                     </div>
 
+                    <!-- زر مدمج ومفيد أسفل جدول الوجبات -->
+                    <div class="bg-gradient-to-l from-emerald-500/15 to-cyan-500/15 border border-emerald-500/40 rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-base font-extrabold text-white">📋 خطتك الجاهزة + دليل المكملات</h4>
+                            <p class="text-xs text-slate-300 mt-1">احصل على ملخص سعراتك اليومي وأهم المكملات المناسبة لهدفك الحالي</p>
+                        </div>
+                        <button onclick="openSmartPlanBonus()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-[#0b0f14] text-xs sm:text-sm font-black shadow-glow-emerald transition-all shrink-0">
+                            فتح الدليل الكامل ⚡
+                        </button>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -531,8 +532,21 @@
                 </div>
 
                 <!-- قائمة التمارين التفاعلية المزودة بالرسوم التوضيحية (8 أعمدة) -->
-                <div class="lg:col-span-8 space-y-4" id="exercises-list-container">
-                    <!-- يتم توليد بطاقات التمارين ديناميكياً -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div id="exercises-list-container" class="space-y-4">
+                        <!-- يتم توليد بطاقات التمارين ديناميكياً -->
+                    </div>
+
+                    <!-- زر مدمج ومفيد أسفل قائمة التمارين -->
+                    <div class="bg-gradient-to-l from-cyan-500/15 to-emerald-500/15 border border-cyan-500/40 rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-base font-extrabold text-white">🏋️ نصائح التسخين والزيادة التدريجية للأوزان</h4>
+                            <p class="text-xs text-slate-300 mt-1">تعرّف على طريقة رفع الأوزان بأمان وتجنب ثبات المستوى في تمارينك</p>
+                        </div>
+                        <button onclick="openWorkoutGuideBonus()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-600 text-[#0b0f14] text-xs sm:text-sm font-black shadow-glow-cyan transition-all shrink-0">
+                            عرض دليل التمرين 💡
+                        </button>
+                    </div>
                 </div>
 
             </div>
@@ -557,6 +571,30 @@
             </button>
         </div>
     </nav>
+
+    <!-- ==================== نافذة عرض الدليل والمكملات ==================== -->
+    <div id="bonus-plan-modal" onclick="if(event.target === this) closeBonusModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#131922] border border-[#222d3d] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#222d3d] pb-3">
+                <h3 class="text-lg font-black text-white">⚡ ملخص خطتك والمكملات المقترحة</h3>
+                <button onclick="closeBonusModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            <div id="bonus-plan-content" class="text-xs text-slate-300 space-y-2.5 leading-relaxed bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d]"></div>
+            <button onclick="closeBonusModal()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-[#0b0f14] font-extrabold text-xs">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة دليل التسخين والزيادة التدريجية ==================== -->
+    <div id="workout-guide-modal" onclick="if(event.target === this) closeWorkoutGuideModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#131922] border border-[#222d3d] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#222d3d] pb-3">
+                <h3 class="text-lg font-black text-white">🏋️ دليل التسخين وتطوير الأوزان</h3>
+                <button onclick="closeWorkoutGuideModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            <div id="workout-guide-content" class="text-xs text-slate-300 space-y-2.5 leading-relaxed bg-[#0b0f14] p-4 rounded-2xl border border-[#222d3d]"></div>
+            <button onclick="closeWorkoutGuideModal()" class="w-full py-2.5 rounded-xl bg-cyan-500 text-[#0b0f14] font-extrabold text-xs">إغلاق</button>
+        </div>
+    </div>
 
     <!-- ==================== نافذة شرح التمرين وتكبير الصورة (Exercise Guide Modal) ==================== -->
     <div id="exercise-modal" onclick="if(event.target === this) closeExerciseModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -628,38 +666,7 @@
 
     <!-- ==================== البرمجة والرسوم التوضيحية (JavaScript) ==================== -->
     <script>
-        // تشغيل تلقائي ذكي لرابط Adsterra مرة واحدة لكل جلسة بعد تفاعل أول أو مهلة قصيرة
-        (function initSmartAdTrigger() {
-            const adUrl = 'https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e';
-            const sessionKey = 'fitpro_smart_ad_triggered_session';
-
-            function triggerSmartAd() {
-                if (sessionStorage.getItem(sessionKey)) return;
-                sessionStorage.setItem(sessionKey, '1');
-                window.open(adUrl, '_blank', 'noopener,noreferrer');
-                cleanupListeners();
-            }
-
-            function cleanupListeners() {
-                document.removeEventListener('pointerdown', triggerSmartAd, true);
-                document.removeEventListener('keydown', triggerSmartAd, true);
-            }
-
-            document.addEventListener('pointerdown', triggerSmartAd, { once: true, capture: true });
-            document.addEventListener('keydown', triggerSmartAd, { once: true, capture: true });
-
-            setTimeout(() => {
-                if (!sessionStorage.getItem(sessionKey)) {
-                    try {
-                        const win = window.open(adUrl, '_blank', 'noopener,noreferrer');
-                        if (win) {
-                            sessionStorage.setItem(sessionKey, '1');
-                            cleanupListeners();
-                        }
-                    } catch (e) {}
-                }
-            }, 3500);
-        })();
+        const ADSTERRA_SMARTLINK = 'https://asiafilm.org/4/4b7bf58dc281411f51a8b9d004b7ec3e';
 
         // الحالة الافتراضية للتطبيق
         const defaultState = {
@@ -682,324 +689,215 @@
         let appState = JSON.parse(localStorage.getItem('fitpro_ai_state_v2')) || { ...defaultState };
 
         // ==================== مكتبة الرسوم التوضيحية التشريحية لكل تمرين (SVGs) ====================
-        // اللون الأخضر (#10b981) يوضح العضلة العاملة، واللون السماوي (#06b6d4) يوضح الأداة (البار/الدمبل/الكابل)
         const exerciseSVGs = {
-            // 1. بنش برس بالبار مستوي
             bench_press: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- البنش المستوي -->
                     <rect x="35" y="95" width="120" height="8" rx="4" fill="#334155"/>
                     <rect x="50" y="103" width="8" height="25" rx="2" fill="#1e293b"/>
                     <rect x="130" y="103" width="8" height="25" rx="2" fill="#1e293b"/>
-                    <!-- جسم المتدرب مستلقي -->
                     <circle cx="48" cy="83" r="10" fill="#64748b"/>
                     <rect x="60" y="83" width="65" height="12" rx="6" fill="#475569"/>
-                    <!-- العضلة المستهدفة: الصدر -->
                     <ellipse cx="78" cy="83" rx="14" ry="6" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل -->
                     <path d="M123 88 L152 88 L158 125" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- الذراعين تدفع البار للأعلى -->
                     <path d="M78 82 L78 42" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
-                    <!-- البار الحديدي والأقراص (سماوي) -->
                     <line x1="45" y1="40" x2="115" y2="40" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
                     <rect x="68" y="24" width="6" height="32" rx="2" fill="#06b6d4"/>
                     <rect x="86" y="24" width="6" height="32" rx="2" fill="#06b6d4"/>
-                    <!-- أسهم الحركة -->
                     <path d="M105 32 L105 20 M101 24 L105 20 L109 24" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" fill="none"/>
                 </svg>`,
 
-            // 2. تجميع دمبل علوي (Incline Dumbbell Press)
             incline_db_press: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- البنش المائل -->
                     <path d="M45 55 L115 100 L145 100" stroke="#334155" stroke-width="8" stroke-linecap="round" fill="none"/>
                     <line x1="65" y1="68" x2="65" y2="125" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
                     <line x1="125" y1="100" x2="125" y2="125" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
-                    <!-- المتدرب بزاوية 30 درجة -->
                     <circle cx="52" cy="42" r="9" fill="#64748b"/>
                     <path d="M60 50 L110 86" stroke="#475569" stroke-width="14" stroke-linecap="round"/>
-                    <!-- العضلة المستهدفة: الصدر العلوي -->
                     <circle cx="72" cy="57" r="9" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل -->
                     <path d="M110 88 L142 88 L148 125" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- الذراع والدمبل -->
                     <path d="M72 56 L82 24" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
-                    <!-- شكل الدمبل بوضوح -->
                     <rect x="70" y="18" width="24" height="5" rx="2" fill="#06b6d4"/>
                     <rect x="68" y="13" width="6" height="15" rx="2" fill="#06b6d4"/>
                     <rect x="90" y="13" width="6" height="15" rx="2" fill="#06b6d4"/>
                 </svg>`,
 
-            // 3. تفتيح صدر بالكابل أو متوازي (Cable Fly / Dips)
             chest_fly: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- أعمدة جهاز الكابل -->
                     <rect x="25" y="15" width="7" height="115" rx="2" fill="#334155"/>
                     <rect x="168" y="15" width="7" height="115" rx="2" fill="#334155"/>
-                    <!-- المتدرب في المنتصف (منظر أمامي) -->
                     <circle cx="100" cy="34" r="10" fill="#64748b"/>
                     <path d="M82 48 L118 48 L112 88 L88 88 Z" fill="#475569"/>
-                    <!-- عضلات الصدر المشدودة -->
                     <rect x="85" y="50" width="13" height="12" rx="4" fill="#10b981" class="muscle-highlight"/>
                     <rect x="102" y="50" width="13" height="12" rx="4" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل -->
                     <line x1="93" y1="88" x2="90" y2="128" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
                     <line x1="107" y1="88" x2="110" y2="128" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
-                    <!-- الذراعين تضم للداخل -->
                     <path d="M82 50 L62 66 L88 74" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     <path d="M118 50 L138 66 L112 74" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- أسلاك الكابل السماوية -->
                     <line x1="32" y1="45" x2="88" y2="74" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 2"/>
                     <line x1="168" y1="45" x2="112" y2="74" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="4 2"/>
                 </svg>`,
 
-            // 4. ضغط أكتاف بالدمبل أو البار (Shoulder Press)
             shoulder_press: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- مقعد بظهر مستقيم -->
                     <rect x="82" y="55" width="8" height="50" rx="3" fill="#334155"/>
                     <rect x="82" y="100" width="42" height="7" rx="3" fill="#334155"/>
                     <line x1="100" y1="107" x2="100" y2="130" stroke="#1e293b" stroke-width="7"/>
-                    <!-- المتدرب جالس -->
                     <circle cx="100" cy="46" r="10" fill="#64748b"/>
                     <rect x="91" y="58" width="18" height="40" rx="7" fill="#475569"/>
-                    <!-- العضلة المستهدفة: الأكتاف -->
                     <circle cx="88" cy="61" r="7" fill="#10b981" class="muscle-highlight"/>
                     <circle cx="112" cy="61" r="7" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل -->
                     <path d="M105 94 L128 94 L132 128" stroke="#475569" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- الذراعين تدفع الدمبل للأعلى -->
                     <path d="M88 60 L72 42 L75 22" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     <path d="M112 60 L128 42 L125 22" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- زوج الدمبل -->
                     <rect x="62" y="17" width="26" height="5" rx="2" fill="#06b6d4"/>
                     <rect x="60" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
                     <rect x="85" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
-
                     <rect x="112" y="17" width="26" height="5" rx="2" fill="#06b6d4"/>
                     <rect x="110" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
                     <rect x="135" y="13" width="5" height="13" rx="1.5" fill="#06b6d4"/>
                 </svg>`,
 
-            // 5. رفرفة جانبي بالدمبل (Lateral Raises)
             lateral_raise: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- المتدرب واقف (منظر أمامي) -->
                     <circle cx="100" cy="28" r="10" fill="#64748b"/>
                     <path d="M84 42 L116 42 L110 85 L90 85 Z" fill="#475569"/>
-                    <!-- العضلة المستهدفة: الكتف الجانبي -->
                     <circle cx="81" cy="46" r="7" fill="#10b981" class="muscle-highlight"/>
                     <circle cx="119" cy="46" r="7" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل -->
                     <line x1="94" y1="85" x2="91" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
                     <line x1="106" y1="85" x2="109" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
-                    <!-- الذراعين ممدودة جانباً على شكل حرف T -->
                     <line x1="80" y1="46" x2="40" y2="48" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
                     <line x1="120" y1="46" x2="160" y2="48" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
-                    <!-- دمبل يمين ويسار -->
                     <rect x="28" y="40" width="14" height="16" rx="3" fill="#06b6d4"/>
                     <rect x="158" y="40" width="14" height="16" rx="3" fill="#06b6d4"/>
-                    <!-- أسهم الرفع الجانبي -->
                     <path d="M45 66 Q38 58 40 52" stroke="#f59e0b" stroke-width="2" fill="none"/>
                     <path d="M155 66 Q162 58 160 52" stroke="#f59e0b" stroke-width="2" fill="none"/>
                 </svg>`,
 
-            // 6. سحب أمامي واسع (Lat Pulldown)
             lat_pulldown: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- هيكل جهاز السحب العلوي -->
                     <path d="M65 130 L65 12 L120 12" stroke="#334155" stroke-width="6" stroke-linecap="round" fill="none"/>
                     <rect x="85" y="98" width="38" height="7" rx="3" fill="#334155"/>
-                    <!-- المتدرب جالس -->
                     <circle cx="102" cy="48" r="9" fill="#64748b"/>
                     <path d="M90 60 L114 60 L110 98 L94 98 Z" fill="#475569"/>
-                    <!-- العضلة المستهدفة: المجنص والظهر العريض -->
                     <path d="M88 62 L94 86 L100 62 Z" fill="#10b981" class="muscle-highlight"/>
                     <path d="M116 62 L110 86 L104 62 Z" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل مثبتة -->
                     <path d="M105 98 L128 98 L128 128" stroke="#475569" stroke-width="8" stroke-linecap="round" fill="none"/>
-                    <!-- الذراعين تسحب مسطرة الكابل للأسفل -->
                     <path d="M88 61 L72 34" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round"/>
                     <path d="M116 61 L132 34" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round"/>
-                    <!-- مسطرة السحب وسلك البكرة -->
                     <line x1="65" y1="33" x2="139" y2="33" stroke="#06b6d4" stroke-width="4.5" stroke-linecap="round"/>
                     <line x1="102" y1="12" x2="102" y2="33" stroke="#06b6d4" stroke-width="2.5"/>
                 </svg>`,
 
-            // 7. تجديف بالبار منحني أو سحب أرضي (Barbell / Cable Row)
             barbell_row: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- المتدرب منحني الظهر بزاوية 45 درجة -->
                     <circle cx="136" cy="46" r="10" fill="#64748b"/>
-                    <!-- الجذع المائل -->
                     <path d="M82 78 L126 52" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
-                    <!-- العضلة المستهدفة: عضلات الظهر الوسطى -->
                     <ellipse cx="104" cy="60" rx="16" ry="6" transform="rotate(-30 104 60)" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل مثنية قليلاً -->
                     <path d="M82 78 L72 102 L78 128" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- الذراع تسحب البار نحو البطن -->
                     <path d="M116 58 L108 82 L106 98" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- البار الحديدي بالأسفل -->
                     <circle cx="106" cy="102" r="15" fill="none" stroke="#06b6d4" stroke-width="4.5"/>
                     <circle cx="106" cy="102" r="4" fill="#06b6d4"/>
-                    <!-- سهم السحب للأعلى -->
                     <path d="M128 98 L128 80 M124 84 L128 80 L132 84" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" fill="none"/>
                 </svg>`,
 
-            // 8. سحب للوجه بالحبل (Face Pull)
             face_pull: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- عمود الكابل -->
                     <rect x="30" y="15" width="8" height="115" rx="2" fill="#334155"/>
-                    <!-- المتدرب واقف -->
                     <circle cx="125" cy="36" r="10" fill="#64748b"/>
                     <rect x="116" y="48" width="18" height="44" rx="7" fill="#475569"/>
-                    <!-- العضلة المستهدفة: الكتف الخلفي -->
                     <circle cx="115" cy="54" r="7" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الأرجل -->
                     <line x1="121" y1="92" x2="117" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
                     <line x1="129" y1="92" x2="135" y2="130" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
-                    <!-- الذراع تسحب الحبل نحو الوجه -->
                     <path d="M115 54 L95 48 L108 36" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- سلك الكابل والحبل -->
                     <line x1="38" y1="38" x2="105" y2="38" stroke="#06b6d4" stroke-width="3"/>
                     <circle cx="107" cy="38" r="4" fill="#06b6d4"/>
                 </svg>`,
 
-            // 9. بايسبس بالبار أو الدمبل (Bicep Curl)
             bicep_curl: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- المتدرب واقف (منظر جانبي) -->
                     <circle cx="95" cy="28" r="10" fill="#64748b"/>
                     <rect x="86" y="41" width="18" height="46" rx="8" fill="#475569"/>
-                    <!-- الأرجل -->
                     <line x1="95" y1="87" x2="95" y2="130" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
-                    <!-- الذراع مثنية للأعلى -->
                     <path d="M96 46 L96 72 L124 54" stroke="#94a3b8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلة المستهدفة: البايسبس (عضلة الذراع الأمامية) -->
                     <ellipse cx="105" cy="60" rx="8" ry="5" transform="rotate(-35 105 60)" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الدمبل أو البار في اليد -->
                     <circle cx="127" cy="52" r="9" fill="#06b6d4"/>
                     <circle cx="127" cy="52" r="3" fill="#0b0f14"/>
-                    <!-- سهم الحركة الدائري -->
                     <path d="M124 82 Q138 70 134 58" stroke="#f59e0b" stroke-width="2" fill="none"/>
                 </svg>`,
 
-            // 10. ترايسبس بوش داون بالحبل (Triceps Pushdown)
             triceps_pushdown: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- جهاز الكابل العلوي -->
                     <path d="M145 130 L145 12 L115 12" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/>
-                    <!-- المتدرب واقف -->
                     <circle cx="88" cy="30" r="10" fill="#64748b"/>
                     <rect x="79" y="43" width="18" height="45" rx="8" fill="#475569"/>
                     <line x1="88" y1="88" x2="88" y2="130" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
-                    <!-- الذراع تدفع الحبل للأسفل -->
                     <path d="M90 48 L92 68 L116 82" stroke="#94a3b8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلة المستهدفة: الترايسبس (خلف الذراع) -->
                     <ellipse cx="86" cy="59" rx="4" ry="8" fill="#10b981" class="muscle-highlight"/>
-                    <!-- سلك الكابل والحبل -->
                     <line x1="118" y1="12" x2="118" y2="75" stroke="#06b6d4" stroke-width="2.5"/>
                     <path d="M118 74 L112 85 M118 74 L124 85" stroke="#06b6d4" stroke-width="4" stroke-linecap="round"/>
                 </svg>`,
 
-            // 11. سكوات خلفي بالبار (Barbell Squat)
             squat: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- المتدرب في وضعية القرفصاء (Squat) -->
                     <circle cx="112" cy="36" r="10" fill="#64748b"/>
-                    <!-- الجذع مائل قليلاً للأمام -->
                     <path d="M84 78 L106 48" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
-                    <!-- الفخذ (موازي للأرض) والساق -->
                     <path d="M84 78 L118 82 L106 126" stroke="#475569" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلات المستهدفة: الفخذ الأمامي والأرداف -->
                     <ellipse cx="102" cy="79" rx="14" ry="5" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الذراع تمسك البار على الأكتاف الخلفية -->
                     <path d="M104 50 L96 42" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-                    <!-- قرص البار على الكتف -->
                     <circle cx="95" cy="42" r="13" fill="none" stroke="#06b6d4" stroke-width="4.5"/>
                     <circle cx="95" cy="42" r="3.5" fill="#06b6d4"/>
                 </svg>`,
 
-            // 12. ديدليفت روماني بالبار (Romanian Deadlift)
             deadlift: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- المتدرب ينحني بالحوض للأمام مع ظهر مستقيم -->
                     <circle cx="136" cy="54" r="10" fill="#64748b"/>
                     <path d="M80 74 L126 56" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
-                    <!-- الأرجل شبه مستقيمة -->
                     <path d="M80 74 L84 128" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
-                    <!-- العضلة المستهدفة: الفخذ الخلفي وأسفل الظهر -->
                     <ellipse cx="78" cy="96" rx="4.5" ry="14" fill="#10b981" class="muscle-highlight"/>
-                    <!-- الذراعين ممدودة للأسفل تحمل البار -->
                     <line x1="118" y1="60" x2="114" y2="104" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
-                    <!-- قرص البار -->
                     <circle cx="114" cy="108" r="16" fill="none" stroke="#06b6d4" stroke-width="4.5"/>
                     <circle cx="114" cy="108" r="4" fill="#06b6d4"/>
                 </svg>`,
 
-            // 13. جهاز دفع الأرجل (Leg Press)
             leg_press: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- هيكل جهاز الدفع المائل -->
                     <path d="M35 75 L70 112 L135 112" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/>
                     <line x1="150" y1="20" x2="95" y2="85" stroke="#1e293b" stroke-width="5"/>
-                    <!-- المتدرب جالس ويدفع المنصة لأعلى بزاوية 45 -->
                     <circle cx="52" cy="68" r="9" fill="#64748b"/>
                     <path d="M58 78 L82 104" stroke="#475569" stroke-width="13" stroke-linecap="round"/>
-                    <!-- الأرجل تدفع المنصة -->
                     <path d="M82 104 L112 78 L134 52" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلة المستهدفة: الفخذ -->
                     <ellipse cx="98" cy="90" rx="12" ry="5" transform="rotate(-40 98 90)" fill="#10b981" class="muscle-highlight"/>
-                    <!-- منصة الأقدام والأوزان (سماوي) -->
                     <line x1="124" y1="42" x2="146" y2="62" stroke="#06b6d4" stroke-width="6" stroke-linecap="round"/>
                     <circle cx="144" cy="44" r="11" fill="none" stroke="#06b6d4" stroke-width="4"/>
                 </svg>`,
 
-            // 14. رفرفة أرجل أمامي أو مرجحة خلفي (Leg Extension / Curl)
             leg_extension: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- كرسي الجهاز -->
                     <path d="M62 45 L62 92 L108 92" stroke="#334155" stroke-width="7" stroke-linecap="round" fill="none"/>
                     <line x1="85" y1="92" x2="85" y2="128" stroke="#1e293b" stroke-width="7"/>
-                    <!-- المتدرب جالس -->
                     <circle cx="74" cy="36" r="9" fill="#64748b"/>
                     <rect x="66" y="48" width="15" height="38" rx="6" fill="#475569"/>
-                    <!-- الفخذ والساق ممدودة للأمام -->
                     <path d="M76 84 L112 84 L148 76" stroke="#475569" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلة المستهدفة -->
                     <ellipse cx="96" cy="80" rx="13" ry="4.5" fill="#10b981" class="muscle-highlight"/>
-                    <!-- أسطوانة المقاومة السماوية -->
                     <circle cx="144" cy="84" r="7" fill="#06b6d4"/>
                 </svg>`,
 
-            // 15. تمرين السمانة (Calf Raises)
             calf_raise: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- منصة رفع السمانة -->
                     <rect x="82" y="122" width="36" height="10" rx="3" fill="#06b6d4"/>
-                    <!-- المتدرب واقف على أطراف أصابعه -->
                     <circle cx="100" cy="24" r="9" fill="#64748b"/>
                     <rect x="91" y="36" width="18" height="42" rx="7" fill="#475569"/>
                     <path d="M96 78 L96 116 L104 122" stroke="#475569" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلة المستهدفة: السمانة -->
                     <ellipse cx="91" cy="100" rx="4.5" ry="9" fill="#10b981" class="muscle-highlight"/>
-                    <!-- وسادات الكتف -->
                     <rect x="86" y="32" width="28" height="7" rx="3" fill="#06b6d4"/>
                 </svg>`,
 
-            // 16. تمارين البطن والبلانك (Abs / Crunches / Plank)
             abs_core: `
                 <svg viewBox="0 0 200 140" class="w-full h-full">
-                    <!-- بساط التمرين الأرضي -->
                     <line x1="25" y1="118" x2="175" y2="118" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
-                    <!-- المتدرب في وضعية البلانك / طحن البطن -->
                     <circle cx="148" cy="78" r="9" fill="#64748b"/>
-                    <!-- الجسم مشدود أفقياً -->
                     <path d="M45 110 L96 86 L138 84" stroke="#475569" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- الساعد على الأرض -->
                     <path d="M134 86 L134 112 L152 112" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <!-- العضلة المستهدفة: عضلات البطن (Core) -->
                     <rect x="96" y="88" width="24" height="7" rx="3.5" fill="#10b981" class="muscle-highlight"/>
                 </svg>`
         };
@@ -1468,6 +1366,58 @@
                 }
             ]
         };
+
+        // فتح الدليل والمكملات عند نقر المستخدم على الزر المدمج في قسم التغذية
+        function openSmartPlanBonus() {
+            window.open(ADSTERRA_SMARTLINK, '_blank', 'noopener,noreferrer');
+
+            const goalName = appState.goal === 'bulk' ? 'التضخيم العضلي' : (appState.goal === 'cut' ? 'التنشيف وحرق الدهون' : 'الثبات والصيانة');
+            const cals = document.getElementById('display-target-calories').textContent;
+            const protein = document.getElementById('display-protein').textContent;
+
+            document.getElementById('bonus-plan-content').innerHTML = `
+                <p><strong class="text-emerald-400">الهدف المختار:</strong> ${goalName}</p>
+                <p><strong class="text-cyan-400">احتياجك اليومي:</strong> ${cals} سعرة حرارية مع ${protein} جم بروتين.</p>
+                <p><strong class="text-orange-400">أهم المكملات المفيدة لهدفك:</strong></p>
+                <ul class="list-disc list-inside space-y-1 text-slate-300">
+                    <li><strong>الكرياتين مونوهيدرات (5 جم يومياً):</strong> لزيادة القوة والأداء العضلي.</li>
+                    <li><strong>واي بروتين (1-2 سكوب):</strong> لتسهيل إكمال احتياجك اليومي من البروتين.</li>
+                    <li><strong>أوميغا 3 وفيتامين D3:</strong> لدعم المفاصل والاستشفاء العضلي.</li>
+                </ul>
+            `;
+
+            document.getElementById('bonus-plan-modal').classList.remove('hidden');
+        }
+
+        function closeBonusModal() {
+            document.getElementById('bonus-plan-modal').classList.add('hidden');
+        }
+
+        // فتح دليل التسخين وتطوير الأوزان عند نقر المستخدم على الزر المدمج في قسم التمارين
+        function openWorkoutGuideBonus() {
+            window.open(ADSTERRA_SMARTLINK, '_blank', 'noopener,noreferrer');
+
+            const isBulk = appState.workoutGoal === 'bulk';
+            const modeTitle = isBulk ? 'وضع التضخيم العضلي' : 'وضع التنشيف وحرق الدهون';
+            const progressionTip = isBulk
+                ? 'زد الوزن تدريجياً بمقدار 1.25 إلى 2.5 كجم عندما تصل للحد الأعلى من التكرارات بأداء نظيف.'
+                : 'ركّز على الحفاظ على نفس الأوزان أو زيادة تكرار واحد أسبوعياً لحماية الكتلة العضلية وقت العجز الحراري.';
+
+            document.getElementById('workout-guide-content').innerHTML = `
+                <p><strong class="text-cyan-400">النظام التدريبي الحالي:</strong> ${appState.workoutSplit} أيام • ${modeTitle}</p>
+                <ul class="list-disc list-inside space-y-1.5 text-slate-300">
+                    <li><strong>التسخين الذكي:</strong> ابدأ التمرين الأول بـ 2-3 مجموعات إحماء بوزن خفيف جداً دون إجهاد.</li>
+                    <li><strong>الزيادة التدريجية:</strong> ${progressionTip}</li>
+                    <li><strong>التحكم في السرعة:</strong> أنزل الوزن في ثانيتين تقريباً وادفعه بقوة وثبات دون تأرجح.</li>
+                </ul>
+            `;
+
+            document.getElementById('workout-guide-modal').classList.remove('hidden');
+        }
+
+        function closeWorkoutGuideModal() {
+            document.getElementById('workout-guide-modal').classList.add('hidden');
+        }
 
         // حفظ الحالة
         function saveState() {
